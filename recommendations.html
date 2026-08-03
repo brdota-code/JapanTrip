@@ -111,14 +111,6 @@
       </div>
     </div>
 
-    <!-- ================= SUCCESS ================= -->
-    <div class="form-card thanks" id="thanksCard" hidden>
-      <div class="big">🎌</div>
-      <h3>Arigatō!</h3>
-      <p>Your recommendation is on its way. We might just build a whole evening around it.</p>
-      <button type="button" id="againBtn">Add another →</button>
-    </div>
-
     <footer class="foot">
       Made for a very good trip · <span class="jp">よい旅を</span> 🍜🗼⛩️
     </footer>
@@ -131,90 +123,29 @@
       var form = document.getElementById("recForm");
       var btn = document.getElementById("submitBtn");
       var statusEl = document.getElementById("status");
-      var formCard = document.getElementById("formCard");
-      var thanksCard = document.getElementById("thanksCard");
-
-      function encode(data) {
-        return Object.keys(data)
-          .map(function (k) { return encodeURIComponent(k) + "=" + encodeURIComponent(data[k]); })
-          .join("&");
-      }
-
-      function showThanks() {
-        formCard.hidden = true;
-        thanksCard.hidden = false;
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
-
-      document.getElementById("againBtn").addEventListener("click", function () {
-        form.reset();
-        thanksCard.hidden = true;
-        formCard.hidden = false;
-        statusEl.textContent = "";
-        statusEl.className = "form-status";
-      });
 
       form.addEventListener("submit", function (e) {
-        e.preventDefault();
-
-        // basic radio validation
+        // Require a price and a duration (with friendly inline messages)
         if (!form.querySelector('input[name="price"]:checked')) {
+          e.preventDefault();
           statusEl.textContent = "Please pick a price level.";
           statusEl.className = "form-status err";
           return;
         }
         if (!form.querySelector('input[name="duration"]:checked')) {
+          e.preventDefault();
           statusEl.textContent = "Please pick how long to spend there.";
           statusEl.className = "form-status err";
           return;
         }
-
-        var data = {
-          "form-name": "recommendations",
-          name: form.name.value.trim(),
-          recommendation: form.recommendation.value.trim(),
-          price: form.querySelector('input[name="price"]:checked').value,
-          duration: form.querySelector('input[name="duration"]:checked').value,
-          "bot-field": form["bot-field"].value
-        };
-
-        btn.disabled = true;
-        btn.textContent = "Sending…";
+        // Valid → let the browser submit natively. Netlify records the
+        // submission and redirects to the form's action (/thanks.html).
+        // Native submission is the most reliable Netlify Forms flow.
+        // (This only works on the deployed Netlify site, not on localhost.)
         statusEl.textContent = "";
         statusEl.className = "form-status";
-
-        // Netlify Forms accepts a urlencoded POST to any path on the site.
-        fetch("/", {
-          method: "POST",
-          headers: { "Content-Type": "application/x-www-form-urlencoded" },
-          body: encode(data)
-        })
-          .then(function (res) {
-            if (res.ok) { showThanks(); }
-            else { throw new Error("bad status " + res.status); }
-          })
-          .catch(function () {
-            // Happens when opened locally (file://) or before deploy —
-            // no Netlify backend to receive the POST. Show a friendly note.
-            var local =
-              location.protocol === "file:" ||
-              location.hostname === "localhost" ||
-              location.hostname === "127.0.0.1";
-            if (local) {
-              statusEl.innerHTML =
-                "✓ Looks great! The form works — email delivery switches on automatically once the site is live on Netlify.";
-              statusEl.className = "form-status ok";
-              setTimeout(showThanks, 1200);
-            } else {
-              statusEl.textContent =
-                "Hmm, that didn't send. Please try again in a moment.";
-              statusEl.className = "form-status err";
-            }
-          })
-          .finally(function () {
-            btn.disabled = false;
-            btn.textContent = "Send recommendation ✈️";
-          });
+        btn.disabled = true;
+        btn.textContent = "Sending…";
       });
     })();
   </script>
