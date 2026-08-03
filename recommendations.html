@@ -81,6 +81,26 @@
           </div>
         </div>
 
+        <div class="field">
+          <label class="lbl">How long to spend there? <span class="req">*</span></label>
+          <div class="time-opts">
+            <input type="radio" id="t1" name="duration" value="<1hr" required />
+            <label for="t1">&lt;1 hr</label>
+
+            <input type="radio" id="t2" name="duration" value="1-2hr" />
+            <label for="t2">1–2 hrs</label>
+
+            <input type="radio" id="t3" name="duration" value="2-4hr" />
+            <label for="t3">2–4 hrs</label>
+
+            <input type="radio" id="t4" name="duration" value="Half day" />
+            <label for="t4">Half day</label>
+
+            <input type="radio" id="t5" name="duration" value="Full day" />
+            <label for="t5">Full day</label>
+          </div>
+        </div>
+
         <button type="submit" class="btn-submit" id="submitBtn">Send recommendation ✈️</button>
         <div class="form-status" id="status" role="status" aria-live="polite"></div>
       </form>
@@ -135,9 +155,14 @@
       form.addEventListener("submit", function (e) {
         e.preventDefault();
 
-        // basic price validation (radios)
+        // basic radio validation
         if (!form.querySelector('input[name="price"]:checked')) {
           statusEl.textContent = "Please pick a price level.";
+          statusEl.className = "form-status err";
+          return;
+        }
+        if (!form.querySelector('input[name="duration"]:checked')) {
+          statusEl.textContent = "Please pick how long to spend there.";
           statusEl.className = "form-status err";
           return;
         }
@@ -147,6 +172,7 @@
           name: form.name.value.trim(),
           recommendation: form.recommendation.value.trim(),
           price: form.querySelector('input[name="price"]:checked').value,
+          duration: form.querySelector('input[name="duration"]:checked').value,
           "bot-field": form["bot-field"].value
         };
 

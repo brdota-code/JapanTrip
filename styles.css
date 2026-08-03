@@ -338,6 +338,23 @@ details.book[open] summary .arrow { transform: rotate(90deg); }
 }
 .price-opts input:focus-visible + label { box-shadow: 0 0 0 3px color-mix(in srgb, var(--indigo) 30%, transparent); }
 
+/* duration segmented control — wraps nicely on narrow screens */
+.time-opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.time-opts input { position: absolute; opacity: 0; pointer-events: none; }
+.time-opts label {
+  cursor: pointer; flex: 1 1 auto; min-width: 68px; text-align: center;
+  padding: 11px 6px; border-radius: 12px;
+  border: 1.5px solid var(--line); background: var(--paper-2);
+  font-weight: 700; color: var(--ink-soft); font-size: .9rem;
+  transition: all .15s; user-select: none;
+}
+.time-opts label:hover { border-color: var(--indigo); }
+.time-opts input:checked + label {
+  background: var(--indigo); color: #fff; border-color: var(--indigo);
+  box-shadow: 0 6px 16px rgba(36,69,127,.28);
+}
+.time-opts input:focus-visible + label { box-shadow: 0 0 0 3px color-mix(in srgb, var(--vermilion) 30%, transparent); }
+
 .btn-submit {
   width: 100%; font: inherit; font-weight: 800; font-size: 1.02rem;
   color: #fff; background: linear-gradient(135deg, var(--vermilion), var(--vermilion-dk));
