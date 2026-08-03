@@ -178,12 +178,12 @@ function renderCity(id) {
         </a>`;
     }
     if (pp) {
-      // unlocked but no QR image yet
+      // unlocked, reference-code only (no QR needed)
       return `
         <div class="pass-card">
-          <div class="pass-qr"><div class="qr-ph"><span class="qr-ph-ico">🎟️</span><span>QR not added yet</span></div></div>
+          <div class="pass-qr"><div class="qr-ph"><span class="qr-ph-ico">🎟️</span></div></div>
           ${meta}
-            ${pp.code ? `<div class="pass-note"><strong>Ref:</strong> ${esc(pp.code)}</div>` : ""}
+            ${pp.code ? `<div class="pass-ref"><span>Booking ref</span><strong>${esc(pp.code)}</strong></div>` : ""}
           </div>
         </div>`;
     }

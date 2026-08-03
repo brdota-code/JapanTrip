@@ -350,6 +350,13 @@ button.pass-card { width: 100%; text-align: left; font: inherit; cursor: pointer
 }
 .pass-note { font-size: .82rem; color: var(--ink-soft); margin-top: 6px; }
 .pass-cta { font-size: .78rem; font-weight: 700; color: var(--indigo); margin-top: 8px; }
+.pass-ref {
+  display: inline-flex; flex-direction: column; margin-top: 8px;
+  background: color-mix(in srgb, var(--accent) 8%, var(--paper)); border: 1px solid var(--line);
+  border-radius: 10px; padding: 6px 12px;
+}
+.pass-ref span { font-size: .62rem; font-weight: 800; letter-spacing: .5px; text-transform: uppercase; color: var(--ink-soft); }
+.pass-ref strong { font-size: 1.05rem; letter-spacing: 1px; color: var(--indigo-dk); font-family: var(--serif); }
 
 /* day phases: Morning / Lunch / Afternoon / Dinner / Night */
 .phase { padding: 12px 0 4px; }
