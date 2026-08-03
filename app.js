@@ -90,27 +90,69 @@ function renderCity(id) {
       ${mapsLink(h.maps, "Map", "maps-btn")}
     </div>`).join("");
 
-  const days = c.days.map((d) => {
-    const tl = d.timeline.map((t) => `
-      <div class="tl-item">
-        <div class="tl-time">${esc(t.time)}</div>
-        <div class="tl-dot-wrap"><div class="tl-dot"></div><div class="tl-line"></div></div>
-        <div class="tl-text">${esc(t.text)}${t.maps ? " " + mapsLink(t.maps, "Map") : ""}</div>
-      </div>`).join("");
+  // fixed chronological order of the day's phases
+  const PHASES = [
+    { key: "Morning",   label: "Morning",    icon: "🌅" },
+    { key: "Lunch",     label: "Lunch",      icon: "🍜" },
+    { key: "Afternoon", label: "Afternoon",  icon: "🌤️" },
+    { key: "Dinner",    label: "Dinner",     icon: "🍽️" },
+    { key: "Night",     label: "Night plan", icon: "🌙" }
+  ];
 
-    const dining = d.dining && d.dining.length ? `
-      <div class="dining">
-        <h4>🍽️ Where to eat</h4>
-        ${d.dining.map((m) => `
-          <div class="dish">
-            <div class="d-meal">${esc(m.meal)}</div>
-            <div class="d-info">
-              <div class="d-name">${esc(m.name)}</div>
-              ${m.note ? `<div class="d-note">${esc(m.note)}</div>` : ""}
-              ${m.maps ? `<a class="d-map" href="${mapsUrl(m.maps)}" target="_blank" rel="noopener">📍 Open in Google Maps</a>` : ""}
-            </div>
-          </div>`).join("")}
-      </div>` : "";
+  function renderActivity(t) {
+    return `
+      <div class="tl-item">
+        <div class="tl-time">${esc(t.time || "")}</div>
+        <div class="tl-dot-wrap"><div class="tl-dot"></div><div class="tl-line"></div></div>
+        <div class="tl-text">${esc(t.text || "")}${t.booked ? ` <span class="badge ok resv">✓ Booked</span>` : ""}${t.tentative ? ` <span class="badge pending resv">Placeholder</span>` : ""}${t.maps ? " " + mapsLink(t.maps, "Map") : ""}</div>
+      </div>`;
+  }
+
+  function renderMeal(m, phaseKey) {
+    // hide the small meal label when it just repeats the phase header
+    const showLabel = m.meal && m.meal.toLowerCase() !== phaseKey.toLowerCase();
+    return `
+      <div class="dish">
+        ${showLabel ? `<div class="d-meal">${esc(m.meal)}</div>` : `<div class="d-meal d-meal-mark">🍴</div>`}
+        <div class="d-info">
+          <div class="d-name">${esc(m.name)}${m.reserved ? ` <span class="badge ok resv">✓ Reserved${m.time ? " · " + esc(m.time) : ""}</span>` : ""}</div>
+          ${m.note ? `<div class="d-note">${esc(m.note)}</div>` : ""}
+          ${m.maps ? `<a class="d-map" href="${mapsUrl(m.maps)}" target="_blank" rel="noopener">📍 Open in Google Maps</a>` : ""}
+        </div>
+      </div>`;
+  }
+
+  const days = c.days.map((d) => {
+    const phasesHtml = PHASES.map((ph) => {
+      const items = d.plan.filter((it) => it.phase === ph.key);
+      if (!items.length) return "";
+      const body = items.map((it) => (it.eat ? renderMeal(it, ph.key) : renderActivity(it))).join("");
+      return `
+        <div class="phase phase-${ph.key.toLowerCase()}">
+          <div class="phase-head"><span class="phase-ico">${ph.icon}</span>${ph.label}</div>
+          <div class="phase-body">${body}</div>
+        </div>`;
+    }).join("");
+
+    const pass = d.pass ? `
+      <a class="pass-card" href="${d.pass.image}" target="_blank" rel="noopener" title="Tap to enlarge for scanning">
+        <div class="pass-qr">
+          <div class="qr-ph">
+            <span class="qr-ph-ico">🎟️</span>
+            <span>Add QR code</span>
+            <small>${esc(d.pass.image)}</small>
+          </div>
+          <img src="${d.pass.image}" alt="${esc(d.pass.label)} QR pass"
+               onerror="this.style.display='none'"
+               onload="this.previousElementSibling.style.display='none'">
+        </div>
+        <div class="pass-info">
+          <div class="pass-label">🎟️ ${esc(d.pass.label)}</div>
+          ${d.pass.provider ? `<div class="pass-prov">${esc(d.pass.provider)}</div>` : ""}
+          ${d.pass.note ? `<div class="pass-note">${esc(d.pass.note)}</div>` : ""}
+          <div class="pass-cta">Tap to enlarge for scanning →</div>
+        </div>
+      </a>` : "";
 
     return `
       <div class="day">
@@ -119,8 +161,8 @@ function renderCity(id) {
           <div class="d-sub">${esc(d.subtitle)}</div>
         </div>
         <div class="day-body">
-          <div class="timeline">${tl}</div>
-          ${dining}
+          ${pass}
+          ${phasesHtml}
         </div>
       </div>`;
   }).join("");
