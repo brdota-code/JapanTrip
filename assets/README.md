@@ -1,20 +1,16 @@
 # assets
 
-Drop booking passes / QR codes here.
+The DMZ QR code and other booking passes are **not** stored here as public
+files anymore — they live in the password-protected (curtain) layer so visitors
+can't see them.
 
-- **`dmz-pass.png`** — the QR code for the DMZ Insider Tour (GetYourGuide).
-  Save the QR from your GetYourGuide voucher as a PNG (or JPG — just match the
-  filename in `data.js`) named `dmz-pass.png` and it appears automatically on
-  the **Seoul → Sat · Sep 6** page. Tapping it opens the code full-screen for
-  scanning at the departure point.
+**To add the DMZ QR code:** send Bruno the QR image (or GetYourGuide voucher),
+or add it yourself as a data-URL under `passes.dmz.image` in
+`scripts/private.source.json`, then run:
 
-To add a pass to another day, give that day a `pass` object in `data.js`:
-
-```js
-pass: {
-  label: "Tour name",
-  provider: "GetYourGuide",
-  image: "assets/your-file.png",
-  note: "Any note, e.g. departure point + time"
-}
+```bash
+node scripts/build-private.mjs
 ```
+
+That regenerates `private.js`. The QR then appears on **Seoul → Sat · Sep 6**
+only after entering the unlock password.

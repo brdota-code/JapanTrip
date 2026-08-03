@@ -88,6 +88,70 @@ a { color: inherit; }
 .tab.active { color: var(--vermilion-dk); border-bottom-color: var(--vermilion); }
 .tab:not(.active):hover { color: var(--ink); background: rgba(0,0,0,.03); }
 
+/* lock / unlock button in the app bar */
+.appbar-inner { position: relative; }
+.lockbtn {
+  position: absolute; top: 12px; right: 16px;
+  display: inline-flex; align-items: center; gap: 5px;
+  font: inherit; font-size: .74rem; font-weight: 800; cursor: pointer;
+  color: var(--ink-soft); background: var(--paper-2);
+  border: 1.5px solid var(--line); border-radius: 999px; padding: 6px 11px;
+  box-shadow: var(--shadow); transition: all .15s;
+}
+.lockbtn span { line-height: 1; }
+.lockbtn:hover { border-color: var(--indigo); color: var(--indigo); }
+.lockbtn.unlocked { color: #2f7d4f; border-color: #bfe6cc; background: #eaf6ee; }
+@media (max-width: 400px) { .lockbtn span { display: none; } .lockbtn { padding: 6px 9px; } }
+
+/* unlock modal */
+.lock-overlay {
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(20, 22, 27, .5); backdrop-filter: blur(3px);
+  display: grid; place-items: center; padding: 20px;
+}
+.lock-overlay[hidden] { display: none; }
+.lock-modal {
+  width: 100%; max-width: 340px; text-align: center;
+  background: var(--paper-2); border-radius: 20px; padding: 26px 22px;
+  box-shadow: var(--shadow-lg); animation: rise .2s ease both;
+}
+.lock-emoji { font-size: 2.4rem; }
+.lock-modal h3 { font-family: var(--serif); color: var(--indigo-dk); margin: 8px 0 4px; font-size: 1.4rem; }
+.lock-sub { color: var(--ink-soft); font-size: .88rem; margin: 0 0 16px; }
+.lock-modal input {
+  width: 100%; font: inherit; text-align: center;
+  background: var(--paper); border: 1.5px solid var(--line); border-radius: 12px;
+  padding: 12px 14px; letter-spacing: 1px;
+}
+.lock-modal input:focus { outline: none; border-color: var(--indigo); box-shadow: 0 0 0 3px color-mix(in srgb, var(--indigo) 18%, transparent); }
+.lock-err { color: var(--vermilion-dk); font-size: .82rem; font-weight: 600; min-height: 18px; margin-top: 8px; }
+.lock-actions { display: flex; gap: 10px; margin-top: 10px; }
+.lock-actions button { flex: 1; font: inherit; font-weight: 800; cursor: pointer; border-radius: 12px; padding: 12px; border: none; }
+.lock-cancel { background: var(--paper); border: 1.5px solid var(--line); color: var(--ink-soft); }
+.lock-go { background: linear-gradient(135deg, var(--indigo), var(--indigo-dk)); color: #fff; }
+.lock-go:hover { filter: brightness(1.06); }
+
+/* locked hotel + confirmation chips */
+.hotel.locked { border-style: dashed; background: color-mix(in srgb, var(--ink-soft) 4%, var(--paper-2)); }
+.hotel.locked .h-name { color: var(--ink-soft); }
+.conf { color: var(--indigo); font-weight: 700; }
+
+/* flights panel on overview */
+.flights-panel { padding: 14px 16px; }
+.flights-panel .fp-head { font-weight: 800; color: var(--indigo-dk); margin-bottom: 6px; }
+.flight-row { display: flex; gap: 12px; padding: 9px 0; border-top: 1px dashed var(--line); }
+.flight-row:first-of-type { border-top: none; }
+.flight-row .fr-date { flex: none; width: 62px; font-weight: 800; font-size: .8rem; color: var(--vermilion-dk); padding-top: 2px; }
+.flight-row .fr-route { font-weight: 700; font-size: .92rem; }
+.flight-row .fr-sub { font-size: .82rem; color: var(--ink-soft); margin-top: 1px; }
+.flights-locked {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  width: 100%; text-align: left; cursor: pointer; font: inherit;
+  padding: 16px; color: var(--indigo-dk); font-weight: 800; border: 1px dashed var(--line);
+}
+.flights-locked .fp-lock { font-size: .76rem; font-weight: 700; color: var(--ink-soft); }
+.flights-locked:hover { border-color: var(--indigo); }
+
 /* ------------------------------------------------ hero */
 .hero {
   text-align: center;
@@ -262,6 +326,7 @@ details.book[open] summary .arrow { transform: rotate(90deg); }
   transition: transform .15s, box-shadow .15s;
 }
 .pass-card:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
+button.pass-card { width: 100%; text-align: left; font: inherit; cursor: pointer; }
 .pass-qr {
   position: relative; flex: none;
   width: 92px; height: 92px; border-radius: 12px; overflow: hidden;

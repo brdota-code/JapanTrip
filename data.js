@@ -1,17 +1,19 @@
 /* =====================================================================
-   Asia Trip 2025 — trip data
-   Each day has an ordered `plan` of items rendered in fixed phase order:
+   Asia Trip 2026 — trip data (PUBLIC)
+   Sensitive details (hotel names, confirmation codes, flight refs, the
+   DMZ QR) live in private.js and only appear after the visitor unlocks.
+   Each day has an ordered `plan` rendered in fixed phase order:
      Morning → Lunch → Afternoon → Dinner → Night   (only phases present show)
    Item shapes:
      activity : { phase, time, text, maps?, booked?, tentative? }
      meal     : { phase, eat:true, meal, name, note?, maps?, reserved?, time? }
-   Every `maps` field is a plain search string; app.js turns it into a link.
+   `hotels` here holds only booking STATUS + count; names come from private.js.
    ===================================================================== */
 
 const TRIP = {
   title: "Asia Trip",
   subtitle: "Japan · Korea · Hong Kong",
-  dateRange: "Aug 22 – Sep 13, 2025 · 23 days",
+  dateRange: "Aug 22 – Sep 13, 2026 · 23 days",
   cities: [
     /* ================================================= TOKYO (arrival) */
     {
@@ -23,16 +25,14 @@ const TRIP = {
       flag: "🇯🇵",
       accent: "#2b4a8b",
       dateRange: "Aug 22 – 25",
-      hotels: [
-        { name: "The Prince Gallery, Kioicho", status: "confirmed", maps: "The Prince Gallery Kioicho Tokyo" }
-      ],
+      hotels: [{ status: "confirmed" }],
       days: [
         {
           date: "Fri · Aug 22",
           subtitle: "Arrival",
           plan: [
             { phase: "Afternoon", time: "4:00 PM", text: "Land, clear customs" },
-            { phase: "Afternoon", time: "Afternoon", text: "Train or car to Kioicho, check in at The Prince Gallery, reset", maps: "The Prince Gallery Kioicho Tokyo" },
+            { phase: "Afternoon", time: "Afternoon", text: "Train or car to Kioicho, check in at the hotel, reset" },
             { phase: "Dinner", eat: true, meal: "Dinner", name: "Yakitori Torinosu, Shibuya", note: "11F, Park Way Terrace. Counter seats facing the grill, English explanations, accepts cards. ~15 min from hotel. Closed Sundays, so tonight works.", maps: "Yakitori Torinosu Shibuya Tokyo" },
             { phase: "Dinner", eat: true, meal: "Backup", name: "Toritake, Dogenzaka", note: "No reservation needed, open until 11 PM.", maps: "Toritake Dogenzaka Shibuya Tokyo" },
             { phase: "Night", time: "Evening", text: "Stay local — don't overreach on day one" }
@@ -75,9 +75,7 @@ const TRIP = {
       flag: "🇯🇵",
       accent: "#d1495b",
       dateRange: "Aug 25 – 28",
-      hotels: [
-        { name: "The St. Regis Osaka", status: "confirmed", maps: "The St. Regis Osaka" }
-      ],
+      hotels: [{ status: "confirmed" }],
       days: [
         {
           date: "Mon · Aug 25",
@@ -85,7 +83,7 @@ const TRIP = {
           plan: [
             { phase: "Morning", time: "Morning", text: "Slow start, pack up" },
             { phase: "Lunch", eat: true, meal: "Lunch", name: "Ekiben on the Shinkansen", note: "A proper Japanese travel ritual." },
-            { phase: "Afternoon", time: "Afternoon", text: "Shinkansen to Shin-Osaka (~2.5h), then check in at The St. Regis Osaka", maps: "The St. Regis Osaka" },
+            { phase: "Afternoon", time: "Afternoon", text: "Shinkansen to Shin-Osaka (~2.5h), then check in at the hotel in Umeda" },
             { phase: "Dinner", eat: true, meal: "Dinner", name: "Kushikatsu Shirotaya, Dotonbori", note: "3F. Better food and a calmer room than the famous chains. Note the one-dip rule on the shared sauce.", maps: "Kushikatsu Shirotaya Dotonbori Osaka" },
             { phase: "Dinner", eat: true, meal: "Alternative", name: "Shinsekai Kushikatsu Ittoku", note: "App-based ordering with an English menu.", maps: "Kushikatsu Ittoku Shinsekai Osaka" },
             { phase: "Night", time: "Evening", text: "Dotonbori for the neon, the Glico sign, Ebisubashi bridge, and the canal", maps: "Dotonbori Osaka" }
@@ -98,7 +96,7 @@ const TRIP = {
             { phase: "Morning", time: "Morning", text: "Osaka Castle and the surrounding park", maps: "Osaka Castle" },
             { phase: "Lunch", eat: true, meal: "Lunch", name: "Kuromon Ichiba Market", note: "Graze it directly — grilled scallops, uni, wagyu skewers, fresh fruit.", maps: "Kuromon Ichiba Market Osaka" },
             { phase: "Afternoon", time: "Afternoon", text: "Shinsekai and Tsutenkaku Tower, or Nakanoshima if you want calm", maps: "Tsutenkaku Tower Osaka" },
-            { phase: "Dinner", eat: true, meal: "Dinner", name: "Umeda, near the hotel", note: "Your night for wagyu teppanyaki or a proper izakaya. Ask the St. Regis concierge to book the day before." },
+            { phase: "Dinner", eat: true, meal: "Dinner", name: "Umeda, near the hotel", note: "Your night for wagyu teppanyaki or a proper izakaya. Ask the hotel concierge to book the day before." },
             { phase: "Night", time: "Evening", text: "Umeda Sky Building Floating Garden Observatory at dusk", maps: "Umeda Sky Building Osaka" }
           ]
         },
@@ -127,10 +125,7 @@ const TRIP = {
       flag: "🇯🇵",
       accent: "#3d8168",
       dateRange: "Aug 28 – 30",
-      hotels: [
-        { name: "Sheraton Hiroshima", status: "confirmed", maps: "Sheraton Grand Hiroshima Hotel" },
-        { name: "Kinsuikan, Miyajima", status: "confirmed", maps: "Kinsuikan Miyajima" }
-      ],
+      hotels: [{ status: "confirmed" }, { status: "confirmed" }],
       days: [
         {
           date: "Thu · Aug 28",
@@ -138,7 +133,7 @@ const TRIP = {
           plan: [
             { phase: "Morning", time: "Morning", text: "Check out, last Osaka coffee" },
             { phase: "Lunch", eat: true, meal: "Lunch", name: "On the train, or Hiroshima Station", note: "A quick bowl on arrival." },
-            { phase: "Afternoon", time: "Afternoon", text: "Shinkansen to Hiroshima (~1.5h), check in at the Sheraton (adjacent to the station)", maps: "Sheraton Grand Hiroshima Hotel" },
+            { phase: "Afternoon", time: "Afternoon", text: "Shinkansen to Hiroshima (~1.5h), check in at the hotel (adjacent to the station)" },
             { phase: "Afternoon", time: "Late afternoon", text: "Peace Memorial Park, the A-Bomb Dome, and the Peace Memorial Museum. Allow at least two hours and go in with the right headspace.", maps: "Hiroshima Peace Memorial Park" },
             { phase: "Dinner", eat: true, meal: "Dinner", name: "Nagataya, by Peace Memorial Park", note: "The definitive Hiroshima-style okonomiyaki — layered rather than mixed, with noodles. Also order the oysters and a lemon sour. Go at 5 PM to beat the queue. Closed Tuesdays, so tonight is fine.", maps: "Nagataya Okonomiyaki Hiroshima" },
             { phase: "Dinner", eat: true, meal: "Alternative", name: "Okonomimura", note: "A building with floors of competing okonomiyaki counters. Note Momiji-Tei is closed Thursdays.", maps: "Okonomimura Hiroshima" },
@@ -151,9 +146,9 @@ const TRIP = {
           plan: [
             { phase: "Morning", time: "Morning", text: "Hiroshima Castle or Shukkeien Garden, both close to the station", maps: "Hiroshima Castle" },
             { phase: "Lunch", eat: true, meal: "Lunch", name: "Omotesando shopping street, Miyajima", note: "Grilled oysters, anago-meshi (conger eel over rice), fresh momiji manju.", maps: "Miyajima Omotesando Shopping Street" },
-            { phase: "Afternoon", time: "2:00 PM", text: "Ferry to Miyajima, check in at Kinsuikan", maps: "Miyajima Ferry Terminal" },
+            { phase: "Afternoon", time: "2:00 PM", text: "Ferry to Miyajima, check in at the ryokan", maps: "Miyajima Ferry Terminal" },
             { phase: "Afternoon", time: "Late afternoon", text: "Itsukushima Shrine and the floating torii. Check the tide table — high tide gives the floating effect, low tide lets you walk out to the gate.", maps: "Itsukushima Shrine Miyajima" },
-            { phase: "Dinner", eat: true, meal: "Dinner", name: "Kaiseki at Kinsuikan", note: "The ryokan serves a multi-course kaiseki as part of your stay, so no booking needed. Do not eat a large lunch.", maps: "Kinsuikan Miyajima" },
+            { phase: "Dinner", eat: true, meal: "Dinner", name: "Kaiseki at the ryokan", note: "The ryokan serves a multi-course kaiseki as part of your stay, so no booking needed. Do not eat a large lunch." },
             { phase: "Night", time: "Evening", text: "Once the day-trippers leave, the island empties out and becomes magical. This is the whole point of staying overnight." }
           ]
         }
@@ -169,9 +164,7 @@ const TRIP = {
       flag: "🇯🇵",
       accent: "#b0413e",
       dateRange: "Aug 30 – Sep 2",
-      hotels: [
-        { name: "Hotel The Mitsui Kyoto", status: "confirmed", maps: "Hotel The Mitsui Kyoto" }
-      ],
+      hotels: [{ status: "confirmed" }],
       days: [
         {
           date: "Sat · Aug 30",
@@ -179,7 +172,7 @@ const TRIP = {
           plan: [
             { phase: "Morning", time: "Morning", text: "Ferry back, then 10:00 AM Shinkansen from Hiroshima to Kyoto (~2h)" },
             { phase: "Lunch", eat: true, meal: "Lunch", name: "On the train, or near Kyoto Station", note: "On arrival." },
-            { phase: "Afternoon", time: "Afternoon", text: "Check in at Hotel The Mitsui, then Kiyomizu-dera and the Sannenzaka & Ninenzaka lanes", maps: "Kiyomizu-dera Kyoto" },
+            { phase: "Afternoon", time: "Afternoon", text: "Check in at the hotel, then Kiyomizu-dera and the Sannenzaka & Ninenzaka lanes", maps: "Kiyomizu-dera Kyoto" },
             { phase: "Dinner", eat: true, meal: "Dinner", name: "Gion Karyo", note: "Your first proper kaiseki. Ten courses, chefs working in front of you, warm service. Book well ahead.", maps: "Gion Karyo Kyoto" },
             { phase: "Dinner", eat: true, meal: "Alternatives", name: "Gion Matayoshi / Gion Loka", note: "Matayoshi is two Michelin stars, unpretentious.", maps: "Gion Matayoshi Kyoto" },
             { phase: "Night", time: "Evening", text: "Gion at dusk, Hanamikoji street and the Shirakawa canal", maps: "Hanamikoji Street Gion Kyoto" }
@@ -193,7 +186,7 @@ const TRIP = {
             { phase: "Morning", time: "Late morning", text: "Tofuku-ji temple on the way back", maps: "Tofuku-ji Kyoto" },
             { phase: "Lunch", eat: true, meal: "Lunch", name: "Nishiki Market", note: "Graze it — tamagoyaki, yuba, pickles, soy milk donuts, skewers.", maps: "Nishiki Market Kyoto" },
             { phase: "Afternoon", time: "Afternoon", text: "Nijo Castle", maps: "Nijo Castle Kyoto" },
-            { phase: "Dinner", eat: true, meal: "Dinner", name: "Pontocho Alley", note: "The narrow lantern-lit lane along the Kamo River. In late summer some restaurants still have kawayuka riverside decks over the water — ask the Mitsui concierge to secure a deck table, a memorable Kyoto-only experience.", maps: "Pontocho Alley Kyoto" }
+            { phase: "Dinner", eat: true, meal: "Dinner", name: "Pontocho Alley", note: "The narrow lantern-lit lane along the Kamo River. In late summer some restaurants still have kawayuka riverside decks over the water — ask the hotel concierge to secure a deck table, a memorable Kyoto-only experience.", maps: "Pontocho Alley Kyoto" }
           ]
         },
         {
@@ -221,9 +214,7 @@ const TRIP = {
       flag: "🇯🇵",
       accent: "#c08a2d",
       dateRange: "Sep 2 – 4",
-      hotels: [
-        { name: "Beniya Mukayu, Yamashiro Onsen", status: "confirmed", maps: "Beniya Mukayu Yamashiro Onsen" }
-      ],
+      hotels: [{ status: "confirmed" }],
       days: [
         {
           date: "Tue · Sep 2",
@@ -232,8 +223,8 @@ const TRIP = {
             { phase: "Morning", time: "Morning", text: "Free Kyoto time. Nanzen-ji and the Philosopher's Path, or the Kyoto teamLab Biovortex near Kyoto Station", maps: "Nanzen-ji Kyoto" },
             { phase: "Lunch", eat: true, meal: "Lunch", name: "Gion Loka set lunch, Kyoto", note: "Before departure — notably good value versus dinner.", maps: "Gion Loka Kyoto" },
             { phase: "Afternoon", time: "4:00 PM", text: "Train to Kanazawa (~2h15m)" },
-            { phase: "Dinner", eat: true, meal: "Dinner", name: "Kaiseki at Beniya Mukayu", note: "Relais & Châteaux, and its kaiseki is a highlight of the whole trip — included in your stay.", maps: "Beniya Mukayu Yamashiro Onsen" },
-            { phase: "Night", time: "Evening", text: "Transfer out to Yamashiro Onsen and check in at Beniya Mukayu", maps: "Beniya Mukayu Yamashiro Onsen" }
+            { phase: "Dinner", eat: true, meal: "Dinner", name: "Kaiseki at the ryokan", note: "Relais & Châteaux, and its kaiseki is a highlight of the whole trip — included in your stay." },
+            { phase: "Night", time: "Evening", text: "Transfer out to Yamashiro Onsen and check in at the ryokan" }
           ]
         },
         {
@@ -244,7 +235,7 @@ const TRIP = {
             { phase: "Morning", time: "Late morning", text: "Kenroku-en, one of Japan's three great gardens, plus adjacent Kanazawa Castle", maps: "Kenroku-en Garden Kanazawa" },
             { phase: "Lunch", eat: true, meal: "Lunch", name: "Omicho Market", note: "Ushioya for an outstanding kaisendon, or Kaisendon Yutaka Suisan for the signature bowl — fifteen kinds of seafood, crab, uni and gold leaf. Kanazawa is famous for gold leaf on food, worth doing once.", maps: "Omicho Market Kanazawa" },
             { phase: "Afternoon", time: "Afternoon", text: "Higashi Chaya geisha district, gold leaf workshops, and the 21st Century Museum with the Leandro Erlich swimming pool", maps: "21st Century Museum of Contemporary Art Kanazawa" },
-            { phase: "Dinner", eat: true, meal: "Dinner", name: "Kaiseki at Beniya Mukayu", note: "At the ryokan again, and gladly.", maps: "Beniya Mukayu Yamashiro Onsen" },
+            { phase: "Dinner", eat: true, meal: "Dinner", name: "Kaiseki at the ryokan", note: "At the ryokan again, and gladly." },
             { phase: "Night", time: "Evening", text: "Back to the ryokan" }
           ]
         }
@@ -260,9 +251,7 @@ const TRIP = {
       flag: "🇰🇷",
       accent: "#3f5c9e",
       dateRange: "Sep 4 – 7",
-      hotels: [
-        { name: "Four Seasons Seoul, Gwanghwamun", status: "confirmed", maps: "Four Seasons Hotel Seoul" }
-      ],
+      hotels: [{ status: "confirmed" }],
       days: [
         {
           date: "Thu · Sep 4",
@@ -270,7 +259,7 @@ const TRIP = {
           plan: [
             { phase: "Morning", time: "10:15 AM", text: "Korean Air from Komatsu. Leave the ryokan early, allow buffer for the transfer.", maps: "Komatsu Airport" },
             { phase: "Lunch", eat: true, meal: "Lunch", name: "In transit" },
-            { phase: "Afternoon", time: "Afternoon", text: "Land, transfer into the city, check in at the Four Seasons", maps: "Four Seasons Hotel Seoul" },
+            { phase: "Afternoon", time: "Afternoon", text: "Land, transfer into the city, check in at the hotel" },
             { phase: "Dinner", eat: true, meal: "Dinner", name: "BBQ YUL, near Gangnam Station", note: "Pork neck and pork belly, staff grill it for you, and the perilla oil noodles are the sleeper hit. Reserve, it fills up. Closed Sundays.", maps: "BBQ YUL Gangnam Seoul" },
             { phase: "Dinner", eat: true, meal: "Closer option", name: "Tosokchon Samgyetang", note: "Near the palace — ginseng chicken soup, a Seoul institution and walkable from the hotel.", maps: "Tosokchon Samgyetang Seoul" },
             { phase: "Night", time: "Evening", text: "Gyeongbokgung Palace is right outside your hotel. Walk the grounds, then Insadong for tea houses and craft shops.", maps: "Gyeongbokgung Palace Seoul" }
@@ -293,9 +282,9 @@ const TRIP = {
           date: "Sat · Sep 6",
           subtitle: "DMZ",
           pass: {
+            id: "dmz",
             label: "DMZ Insider Tour",
             provider: "GetYourGuide",
-            image: "assets/dmz-pass.png",
             note: "Show at the Myeongdong departure point · 9:00 AM"
           },
           plan: [
@@ -319,9 +308,7 @@ const TRIP = {
       flag: "🇭🇰",
       accent: "#c0392b",
       dateRange: "Sep 7 – 10",
-      hotels: [
-        { name: "The Peninsula, Tsim Sha Tsui", status: "confirmed", maps: "The Peninsula Hong Kong" }
-      ],
+      hotels: [{ status: "confirmed" }],
       days: [
         {
           date: "Sun · Sep 7",
@@ -329,10 +316,10 @@ const TRIP = {
           plan: [
             { phase: "Lunch", eat: true, meal: "Lunch", name: "In transit" },
             { phase: "Afternoon", time: "1:40 PM", text: "Cathay Pacific from Incheon (~3.5h)" },
-            { phase: "Afternoon", time: "Late afternoon", text: "Airport Express in, check in at the Peninsula", maps: "The Peninsula Hong Kong" },
-            { phase: "Dinner", eat: true, meal: "Dinner", name: "One Dim Sum, Hart Avenue", note: "A short walk from the Peninsula. Excellent quality at reasonable prices, open until midnight.", maps: "One Dim Sum Tsim Sha Tsui Hong Kong" },
-            { phase: "Dinner", eat: true, meal: "Splurge", name: "Afternoon tea at the Peninsula lobby", note: "The classic move, but it's a lunch thing — consider it for another day.", maps: "The Peninsula Hong Kong" },
-            { phase: "Night", time: "Evening", text: "Walk to the Tsim Sha Tsui waterfront for the 8 PM Symphony of Lights over the harbour. Your hotel is two minutes away.", maps: "Tsim Sha Tsui Promenade Hong Kong" }
+            { phase: "Afternoon", time: "Late afternoon", text: "Airport Express in, check in at the hotel" },
+            { phase: "Dinner", eat: true, meal: "Dinner", name: "One Dim Sum, Hart Avenue", note: "A short walk from the hotel. Excellent quality at reasonable prices, open until midnight.", maps: "One Dim Sum Tsim Sha Tsui Hong Kong" },
+            { phase: "Dinner", eat: true, meal: "Splurge", name: "Afternoon tea at the hotel lobby", note: "The classic move, but it's a lunch thing — consider it for another day." },
+            { phase: "Night", time: "Evening", text: "Walk to the Tsim Sha Tsui waterfront for the 8 PM Symphony of Lights over the harbour. The hotel is two minutes away.", maps: "Tsim Sha Tsui Promenade Hong Kong" }
           ]
         },
         {
@@ -371,9 +358,7 @@ const TRIP = {
       flag: "🇯🇵",
       accent: "#2b4a8b",
       dateRange: "Sep 10 – 13",
-      hotels: [
-        { name: "The Prince Gallery, Kioicho", status: "confirmed", maps: "The Prince Gallery Kioicho Tokyo" }
-      ],
+      hotels: [{ status: "confirmed" }],
       days: [
         {
           date: "Wed · Sep 10",
@@ -381,7 +366,7 @@ const TRIP = {
           plan: [
             { phase: "Afternoon", time: "3:15 PM", text: "JAL from Hong Kong (~4h)" },
             { phase: "Dinner", eat: true, meal: "Dinner", name: "Ramen or a hotel-adjacent izakaya", note: "Akasaka is nearby and full of good, unfussy options.", maps: "Akasaka Tokyo" },
-            { phase: "Night", time: "Evening", text: "Land, transfer in, check back into the Prince Gallery", maps: "The Prince Gallery Kioicho Tokyo" },
+            { phase: "Night", time: "Evening", text: "Land, transfer in, check back into the hotel" },
             { phase: "Night", time: "Late", text: "Something easy and close" }
           ]
         },

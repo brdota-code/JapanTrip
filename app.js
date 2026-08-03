@@ -49,6 +49,25 @@ function renderOverview() {
       <ul>${g.items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>
     </div>`).join("");
 
+  const priv = window.PRIVATE || null;
+  const flightsPanel = (priv && priv.flights)
+    ? `<div class="book flights-panel">
+         <div class="fp-head">✈️ Flights</div>
+         <div class="fp-body">
+           ${priv.flights.map((f) => `
+             <div class="flight-row">
+               <div class="fr-date">${esc(f.date)}</div>
+               <div class="fr-main">
+                 <div class="fr-route">${esc(f.route)}</div>
+                 <div class="fr-sub">${esc(f.airline || "—")}${f.ref ? ` · <span class="conf">Ref ${esc(f.ref)}</span>` : ""}</div>
+               </div>
+             </div>`).join("")}
+         </div>
+       </div>`
+    : `<button class="book flights-locked" type="button" onclick="document.querySelector('.lockbtn')?.click()">
+         <span>✈️ Flights</span><span class="fp-lock">🔒 Unlock to view</span>
+       </button>`;
+
   app.innerHTML = `
     <div class="view">
       <div class="hero">
@@ -60,6 +79,8 @@ function renderOverview() {
 
       <div class="section-label">The route</div>
       <div class="city-list">${cards}</div>
+
+      ${flightsPanel}
 
       <details class="book">
         <summary>🗒️ Booking priorities <span class="arrow">›</span></summary>
@@ -77,18 +98,33 @@ function renderCity(id) {
   const c = TRIP.cities.find((x) => x.id === id);
   if (!c) { location.hash = "#/"; return; }
 
-  const hotels = c.hotels.map((h) => `
-    <div class="hotel">
-      <span class="h-ico">🏨</span>
-      <div class="h-main">
-        <div class="h-name">${esc(h.name)}</div>
-        <div class="h-sub">${c.flag} ${esc(c.name)} · ${esc(c.dateRange)}</div>
-      </div>
-      <span class="badge ${h.status === "confirmed" ? "ok" : "pending"}">
-        ${h.status === "confirmed" ? "✓ Booked" : "Pending"}
-      </span>
-      ${mapsLink(h.maps, "Map", "maps-btn")}
-    </div>`).join("");
+  const priv = window.PRIVATE || null;
+  const hotels = c.hotels.map((h, i) => {
+    const badge = `<span class="badge ${h.status === "confirmed" ? "ok" : "pending"}">
+        ${h.status === "confirmed" ? "✓ Booked" : "Pending"}</span>`;
+    const p = priv && priv.hotels && priv.hotels[c.id] && priv.hotels[c.id][i];
+    if (p) {
+      return `
+        <div class="hotel">
+          <span class="h-ico">🏨</span>
+          <div class="h-main">
+            <div class="h-name">${esc(p.name)}</div>
+            <div class="h-sub">${c.flag} ${esc(c.name)} · ${esc(c.dateRange)}${p.confirmation ? ` · <span class="conf">Conf ${esc(p.confirmation)}</span>` : ""}</div>
+          </div>
+          ${badge}
+          ${p.maps ? mapsLink(p.maps, "Map", "maps-btn") : ""}
+        </div>`;
+    }
+    return `
+      <div class="hotel locked">
+        <span class="h-ico">🔒</span>
+        <div class="h-main">
+          <div class="h-name">Accommodation hidden</div>
+          <div class="h-sub">${c.flag} ${esc(c.name)} · ${esc(c.dateRange)} · unlock to view</div>
+        </div>
+        ${badge}
+      </div>`;
+  }).join("");
 
   // fixed chronological order of the day's phases
   const PHASES = [
@@ -122,6 +158,45 @@ function renderCity(id) {
       </div>`;
   }
 
+  function renderPass(pass) {
+    const pp = priv && priv.passes && priv.passes[pass.id];
+    const meta = `
+      <div class="pass-info">
+        <div class="pass-label">🎟️ ${esc(pass.label)}</div>
+        ${pass.provider ? `<div class="pass-prov">${esc(pass.provider)}</div>` : ""}
+        ${pass.note ? `<div class="pass-note">${esc(pass.note)}</div>` : ""}`;
+
+    if (pp && pp.image) {
+      // unlocked and QR supplied → scannable card
+      return `
+        <a class="pass-card" href="${pp.image}" target="_blank" rel="noopener" title="Tap to enlarge for scanning">
+          <div class="pass-qr"><img src="${pp.image}" alt="${esc(pass.label)} QR pass"></div>
+          ${meta}
+            ${pp.code ? `<div class="pass-note"><strong>Ref:</strong> ${esc(pp.code)}</div>` : ""}
+            <div class="pass-cta">Tap to enlarge for scanning →</div>
+          </div>
+        </a>`;
+    }
+    if (pp) {
+      // unlocked but no QR image yet
+      return `
+        <div class="pass-card">
+          <div class="pass-qr"><div class="qr-ph"><span class="qr-ph-ico">🎟️</span><span>QR not added yet</span></div></div>
+          ${meta}
+            ${pp.code ? `<div class="pass-note"><strong>Ref:</strong> ${esc(pp.code)}</div>` : ""}
+          </div>
+        </div>`;
+    }
+    // locked
+    return `
+      <button class="pass-card locked" type="button" onclick="document.querySelector('.lockbtn')?.click()">
+        <div class="pass-qr"><div class="qr-ph"><span class="qr-ph-ico">🔒</span><span>Locked</span></div></div>
+        ${meta}
+          <div class="pass-cta">🔒 Unlock to view pass →</div>
+        </div>
+      </button>`;
+  }
+
   const days = c.days.map((d) => {
     const phasesHtml = PHASES.map((ph) => {
       const items = d.plan.filter((it) => it.phase === ph.key);
@@ -134,25 +209,7 @@ function renderCity(id) {
         </div>`;
     }).join("");
 
-    const pass = d.pass ? `
-      <a class="pass-card" href="${d.pass.image}" target="_blank" rel="noopener" title="Tap to enlarge for scanning">
-        <div class="pass-qr">
-          <div class="qr-ph">
-            <span class="qr-ph-ico">🎟️</span>
-            <span>Add QR code</span>
-            <small>${esc(d.pass.image)}</small>
-          </div>
-          <img src="${d.pass.image}" alt="${esc(d.pass.label)} QR pass"
-               onerror="this.style.display='none'"
-               onload="this.previousElementSibling.style.display='none'">
-        </div>
-        <div class="pass-info">
-          <div class="pass-label">🎟️ ${esc(d.pass.label)}</div>
-          ${d.pass.provider ? `<div class="pass-prov">${esc(d.pass.provider)}</div>` : ""}
-          ${d.pass.note ? `<div class="pass-note">${esc(d.pass.note)}</div>` : ""}
-          <div class="pass-cta">Tap to enlarge for scanning →</div>
-        </div>
-      </a>` : "";
+    const pass = d.pass ? renderPass(d.pass) : "";
 
     return `
       <div class="day">
@@ -200,6 +257,13 @@ function route() {
   if (m) renderCity(decodeURIComponent(m[1]));
   else renderOverview();
 }
+
+// re-render in place (used by unlock.js) while preserving scroll position
+window.rerender = function () {
+  const y = window.scrollY;
+  route();
+  window.scrollTo(0, y);
+};
 
 window.addEventListener("hashchange", route);
 window.addEventListener("DOMContentLoaded", route);
