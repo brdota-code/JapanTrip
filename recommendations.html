@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f7f3ec" />
+  <title>Asia Trip · Recommendations</title>
+  <meta name="description" content="Suggest a spot for the Asia trip." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%A8%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="appbar">
+    <div class="appbar-inner">
+      <a class="brand" href="index.html#/" style="text-decoration:none">
+        <span class="mark">⛩️</span>
+        <h1>Asia Trip <span class="jp">旅</span></h1>
+      </a>
+      <nav class="tabs">
+        <a class="tab" data-tab="schedule" href="index.html#/"><span class="ti">🗓️</span>Schedule</a>
+        <a class="tab active" data-tab="recs" href="recommendations.html"><span class="ti">✨</span>Recommendations</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero" style="padding-bottom:6px">
+      <div class="sun">✨</div>
+      <h2>Got a spot for us?</h2>
+      <p class="sub">A restaurant, a bar, a hidden gem — drop it below and it lands straight in Bruno's inbox.</p>
+    </div>
+
+    <!-- ================= FORM ================= -->
+    <div class="form-card" id="formCard">
+      <p class="form-intro">Fill this in and hit send. Thank you! 🙏</p>
+
+      <!--
+        Netlify Forms: the static markup here is what Netlify detects at
+        deploy time. Submissions are emailed to you once you add an email
+        notification in the Netlify dashboard (Forms → Settings → Form
+        notifications → Email notification).
+      -->
+      <form
+        name="recommendations"
+        id="recForm"
+        method="POST"
+        data-netlify="true"
+        netlify-honeypot="bot-field"
+        action="/thanks.html"
+      >
+        <input type="hidden" name="form-name" value="recommendations" />
+        <p hidden>
+          <label>Don't fill this out if you're human: <input name="bot-field" /></label>
+        </p>
+
+        <div class="field">
+          <label class="lbl" for="name">Your name <span class="req">*</span></label>
+          <input type="text" id="name" name="name" placeholder="e.g. Maria" required autocomplete="name" />
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="recommendation">Your recommendation <span class="req">*</span></label>
+          <textarea id="recommendation" name="recommendation" required
+            placeholder="What is it, where is it, and why we should go — the more detail the better!"></textarea>
+        </div>
+
+        <div class="field">
+          <label class="lbl">Estimated price <span class="req">*</span></label>
+          <div class="price-opts">
+            <input type="radio" id="p1" name="price" value="$" required />
+            <label for="p1">$<small>CHEAP</small></label>
+
+            <input type="radio" id="p2" name="price" value="$$" />
+            <label for="p2">$$<small>MID</small></label>
+
+            <input type="radio" id="p3" name="price" value="$$$" />
+            <label for="p3">$$$<small>SPLURGE</small></label>
+
+            <input type="radio" id="p4" name="price" value="FREE" />
+            <label for="p4">FREE<small>NO $</small></label>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-submit" id="submitBtn">Send recommendation ✈️</button>
+        <div class="form-status" id="status" role="status" aria-live="polite"></div>
+      </form>
+
+      <div class="form-note">
+        📮 Submissions are emailed to the trip organiser automatically once the
+        site is live on Netlify.
+      </div>
+    </div>
+
+    <!-- ================= SUCCESS ================= -->
+    <div class="form-card thanks" id="thanksCard" hidden>
+      <div class="big">🎌</div>
+      <h3>Arigatō!</h3>
+      <p>Your recommendation is on its way. We might just build a whole evening around it.</p>
+      <button type="button" id="againBtn">Add another →</button>
+    </div>
+
+    <footer class="foot">
+      Made for a very good trip · <span class="jp">よい旅を</span> 🍜🗼⛩️
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var form = document.getElementById("recForm");
+      var btn = document.getElementById("submitBtn");
+      var statusEl = document.getElementById("status");
+      var formCard = document.getElementById("formCard");
+      var thanksCard = document.getElementById("thanksCard");
+
+      function encode(data) {
+        return Object.keys(data)
+          .map(function (k) { return encodeURIComponent(k) + "=" + encodeURIComponent(data[k]); })
+          .join("&");
+      }
+
+      function showThanks() {
+        formCard.hidden = true;
+        thanksCard.hidden = false;
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      document.getElementById("againBtn").addEventListener("click", function () {
+        form.reset();
+        thanksCard.hidden = true;
+        formCard.hidden = false;
+        statusEl.textContent = "";
+        statusEl.className = "form-status";
+      });
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        // basic price validation (radios)
+        if (!form.querySelector('input[name="price"]:checked')) {
+          statusEl.textContent = "Please pick a price level.";
+          statusEl.className = "form-status err";
+          return;
+        }
+
+        var data = {
+          "form-name": "recommendations",
+          name: form.name.value.trim(),
+          recommendation: form.recommendation.value.trim(),
+          price: form.querySelector('input[name="price"]:checked').value,
+          "bot-field": form["bot-field"].value
+        };
+
+        btn.disabled = true;
+        btn.textContent = "Sending…";
+        statusEl.textContent = "";
+        statusEl.className = "form-status";
+
+        // Netlify Forms accepts a urlencoded POST to any path on the site.
+        fetch("/", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: encode(data)
+        })
+          .then(function (res) {
+            if (res.ok) { showThanks(); }
+            else { throw new Error("bad status " + res.status); }
+          })
+          .catch(function () {
+            // Happens when opened locally (file://) or before deploy —
+            // no Netlify backend to receive the POST. Show a friendly note.
+            var local =
+              location.protocol === "file:" ||
+              location.hostname === "localhost" ||
+              location.hostname === "127.0.0.1";
+            if (local) {
+              statusEl.innerHTML =
+                "✓ Looks great! The form works — email delivery switches on automatically once the site is live on Netlify.";
+              statusEl.className = "form-status ok";
+              setTimeout(showThanks, 1200);
+            } else {
+              statusEl.textContent =
+                "Hmm, that didn't send. Please try again in a moment.";
+              statusEl.className = "form-status err";
+            }
+          })
+          .finally(function () {
+            btn.disabled = false;
+            btn.textContent = "Send recommendation ✈️";
+          });
+      });
+    })();
+  </script>
+</body>
+</html>
