@@ -59,6 +59,7 @@ function renderOverview() {
                <div class="fr-date">${esc(f.date)}</div>
                <div class="fr-main">
                  <div class="fr-route">${esc(f.route)}</div>
+                 ${f.times ? `<div class="fr-times">🕑 ${esc(f.times)}</div>` : ""}
                  <div class="fr-sub">${esc(f.airline || "—")}${f.ref ? ` · <span class="conf">Ref ${esc(f.ref)}</span>` : ""}</div>
                </div>
              </div>`).join("")}
