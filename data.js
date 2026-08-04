@@ -95,7 +95,7 @@ const TRIP = {
           plan: [
             { phase: "Morning", time: "Morning", text: "Osaka Castle and the surrounding park", maps: "Osaka Castle" },
             { phase: "Lunch", eat: true, meal: "Lunch", name: "Kuromon Ichiba Market", note: "Graze it directly — grilled scallops, uni, wagyu skewers, fresh fruit.", maps: "Kuromon Ichiba Market Osaka" },
-            { phase: "Afternoon", time: "Afternoon", text: "Shinsekai and Tsutenkaku Tower, or Nakanoshima if you want calm", maps: "Tsutenkaku Tower Osaka" },
+            { phase: "Afternoon", time: "Afternoon", text: "Shinsekai and Tsutenkaku Tower, then Den Den Town (Nipponbashi) — Osaka's anime and electronics quarter — and Doguyasuji, the covered kitchenware street", maps: "Nipponbashi Den Den Town Osaka" },
             { phase: "Dinner", eat: true, meal: "Dinner", name: "Umeda, near the hotel", note: "Your night for wagyu teppanyaki or a proper izakaya. Ask the hotel concierge to book the day before." },
             { phase: "Night", time: "Evening", text: "Umeda Sky Building Floating Garden Observatory at dusk", maps: "Umeda Sky Building Osaka" }
           ]
@@ -184,8 +184,9 @@ const TRIP = {
           plan: [
             { phase: "Morning", time: "7:00 AM", text: "Fushimi Inari early. Not optional advice — by 9 AM the torii gates are a queue. Climb at least to the Yotsutsuji viewpoint.", maps: "Fushimi Inari Taisha Kyoto" },
             { phase: "Morning", time: "Late morning", text: "Tofuku-ji temple on the way back", maps: "Tofuku-ji Kyoto" },
-            { phase: "Lunch", eat: true, meal: "Lunch", name: "Nishiki Market", note: "Graze it — tamagoyaki, yuba, pickles, soy milk donuts, skewers.", maps: "Nishiki Market Kyoto" },
+            { phase: "Lunch", eat: true, meal: "Lunch", name: "Nishiki Market", note: "Graze it — tamagoyaki, yuba, pickles, soy milk donuts, skewers. While here, Aritsugu (est. 1560) hand-forges Kyoto knives and will engrave your name.", maps: "Nishiki Market Kyoto" },
             { phase: "Afternoon", time: "Afternoon", text: "Nijo Castle", maps: "Nijo Castle Kyoto" },
+            { phase: "Afternoon", time: "Late afternoon", text: "Kyoto-only shopping around Teramachi & Shinkyogoku — the Le Labo Kyoto machiya store (townhouse-exclusive scents), Ippodo (a 300-year-old tea house), and Kyukyodo for incense", maps: "Le Labo Kyoto" },
             { phase: "Dinner", eat: true, meal: "Dinner", name: "Pontocho Alley", note: "The narrow lantern-lit lane along the Kamo River. In late summer some restaurants still have kawayuka riverside decks over the water — ask the hotel concierge to secure a deck table, a memorable Kyoto-only experience.", maps: "Pontocho Alley Kyoto" }
           ]
         },
@@ -220,7 +221,7 @@ const TRIP = {
           date: "Tue · Sep 2",
           subtitle: "Travel to Kanazawa",
           plan: [
-            { phase: "Morning", time: "Morning", text: "Free Kyoto time. Nanzen-ji and the Philosopher's Path, or the Kyoto teamLab Biovortex near Kyoto Station", maps: "Nanzen-ji Kyoto" },
+            { phase: "Morning", time: "Morning", text: "Free Kyoto time. Nanzen-ji and the Philosopher's Path, or last-minute shopping along the Teramachi arcade", maps: "Nanzen-ji Kyoto" },
             { phase: "Lunch", eat: true, meal: "Lunch", name: "Gion Loka set lunch, Kyoto", note: "Before departure — notably good value versus dinner.", maps: "Gion Loka Kyoto" },
             { phase: "Afternoon", time: "4:00 PM", text: "Train to Kanazawa (~2h15m)" },
             { phase: "Dinner", eat: true, meal: "Dinner", name: "Kaiseki at the ryokan", note: "Relais & Châteaux, and its kaiseki is a highlight of the whole trip — included in your stay." },
@@ -272,7 +273,7 @@ const TRIP = {
             { phase: "Morning", time: "Morning", text: "Gyeongbokgung changing of the guard ceremony, then the National Folk Museum", maps: "National Folk Museum of Korea Seoul" },
             { phase: "Morning", time: "Midday", text: "Bukchon Hanok Village, traditional houses on the hillside between the palaces", maps: "Bukchon Hanok Village Seoul" },
             { phase: "Lunch", eat: true, meal: "Lunch", name: "Myeongdong street food", note: "Or a knife-cut noodle (kalguksu) shop in Insadong.", maps: "Myeongdong Seoul" },
-            { phase: "Afternoon", time: "Afternoon", text: "Insadong, then Myeongdong for shopping", maps: "Myeongdong Seoul" },
+            { phase: "Afternoon", time: "Afternoon", text: "Uniquely-Korean shopping — Insadong's Ssamzigil for traditional crafts, then the Gentle Monster flagship and its surreal Nudake dessert-art café in Dosan, plus an Olive Young megastore for K-beauty. Seongsu-dong (Seoul's coolest district) if there's time.", maps: "Gentle Monster Haus Dosan Seoul" },
             { phase: "Dinner", eat: true, meal: "Dinner", name: "Damongjib, Sinnonhyeon", note: "Premium pork cuts, staff cook everything for you, and the doenjang jjigae is excellent.", maps: "Damongjib Sinnonhyeon Seoul" },
             { phase: "Dinner", eat: true, meal: "Something wilder", name: "Byeoryangjip, Gangnam", note: "Gopchang — grilled beef intestine, a genuine Seoul specialty.", maps: "Byeoryangjip Gangnam Seoul" },
             { phase: "Night", time: "Evening", text: "Namsan Tower for the night skyline, cable car up", maps: "N Seoul Tower" }
@@ -319,7 +320,7 @@ const TRIP = {
             { phase: "Afternoon", time: "Late afternoon", text: "Airport Express in, check in at the hotel" },
             { phase: "Dinner", eat: true, meal: "Dinner", name: "One Dim Sum, Hart Avenue", note: "A short walk from the hotel. Excellent quality at reasonable prices, open until midnight.", maps: "One Dim Sum Tsim Sha Tsui Hong Kong" },
             { phase: "Dinner", eat: true, meal: "Splurge", name: "Afternoon tea at the hotel lobby", note: "The classic move, but it's a lunch thing — consider it for another day." },
-            { phase: "Night", time: "Evening", text: "Walk to the Tsim Sha Tsui waterfront for the 8 PM Symphony of Lights over the harbour. The hotel is two minutes away.", maps: "Tsim Sha Tsui Promenade Hong Kong" }
+            { phase: "Night", time: "Evening", text: "K11 Musea — the art-and-design mall right beside the hotel — then the Tsim Sha Tsui waterfront for the 8 PM Symphony of Lights over the harbour, two minutes away.", maps: "K11 Musea Tsim Sha Tsui Hong Kong" }
           ]
         },
         {
@@ -329,7 +330,7 @@ const TRIP = {
             { phase: "Morning", time: "Morning", text: "Star Ferry across the harbour, the best two dollars in Asia", maps: "Star Ferry Tsim Sha Tsui Hong Kong" },
             { phase: "Morning", time: "Late morning", text: "Peak Tram up to Victoria Peak, Sky Terrace 428 and the Circle Walk", maps: "Victoria Peak Hong Kong" },
             { phase: "Lunch", eat: true, meal: "Lunch", name: "Dim sum in Central", note: "Lin Heung Tea House for old-school trolley service, or Tim Ho Wan for the famous barbecue pork buns.", maps: "Tim Ho Wan Central Hong Kong" },
-            { phase: "Afternoon", time: "Afternoon", text: "Central and Sheung Wan, the Mid-Levels escalators, Man Mo Temple, Hollywood Road antiques", maps: "Man Mo Temple Hong Kong" },
+            { phase: "Afternoon", time: "Afternoon", text: "Central and Sheung Wan — the Mid-Levels escalators, Man Mo Temple and the Hollywood Road antique shops, plus PMQ (a heritage building packed with Hong Kong designer studios) and the Shanghai Tang flagship", maps: "PMQ Hong Kong" },
             { phase: "Dinner", eat: true, meal: "Dinner", name: "Yat Lok, Central", note: "A Cantonese seafood dinner in Sai Kung, or stay central and do roast goose — Yat Lok is the benchmark.", maps: "Yat Lok Central Hong Kong" },
             { phase: "Night", time: "Evening", text: "Lan Kwai Fong or SoHo for drinks", maps: "Lan Kwai Fong Hong Kong" }
           ]
@@ -374,9 +375,9 @@ const TRIP = {
           date: "Thu · Sep 11",
           subtitle: "The Tokyo you saved for last",
           plan: [
-            { phase: "Morning", time: "Morning", text: "teamLab — Planets in Toyosu or Borderless in Azabudai Hills. Book your timed slot in advance; Planets does not sell tickets on site at all.", maps: "teamLab Planets Tokyo" },
+            { phase: "Morning", time: "Morning", text: "Shopping morning — the Onitsuka Tiger flagship in Omotesando, then the boutiques along Omotesando and Harajuku's Cat Street", maps: "Onitsuka Tiger Omotesando Tokyo" },
             { phase: "Lunch", eat: true, meal: "Lunch", name: "Ginza depachika", note: "A basement food hall, an experience in itself.", maps: "Ginza Mitsukoshi Tokyo" },
-            { phase: "Afternoon", time: "Afternoon", text: "Ginza for the department store food halls and window shopping, then the Imperial Palace East Gardens", maps: "Imperial Palace East Gardens Tokyo" },
+            { phase: "Afternoon", time: "Afternoon", text: "Ginza's uniquely-Japanese flagships — Itoya's twelve floors of stationery, Dover Street Market Ginza (Comme des Garçons' concept store), Ginza Six and the Ginza Tsutaya art-book store. Skip the chains you have back home.", maps: "Itoya Ginza Tokyo" },
             { phase: "Dinner", eat: true, meal: "Dinner", name: "Kojimachi Nihee", note: "Your dinner reservation — an easy hop from the hotel in Kojimachi.", maps: "Kojimachi Nihee Tokyo", reserved: true, time: "8:00 PM" },
             { phase: "Night", time: "Evening", text: "Tokyo Tower or the Skytree", maps: "Tokyo Tower" }
           ]
@@ -385,9 +386,9 @@ const TRIP = {
           date: "Fri · Sep 12",
           subtitle: "Last full day",
           plan: [
-            { phase: "Morning", time: "Morning", text: "Asakusa and Senso-ji, plus Nakamise shopping street. Kappabashi kitchen street nearby for knives and ceramics — the best souvenir shopping in Tokyo.", maps: "Senso-ji Temple Asakusa Tokyo" },
+            { phase: "Morning", time: "Morning", text: "A relaxed shopping morning in Asakusa — Senso-ji, then take your time along Nakamise-dori and the side lanes for traditional crafts. Kappabashi kitchen street nearby for artisan knives (Kama-asa) and ceramics, the best souvenir shopping in Tokyo.", maps: "Nakamise Dori Asakusa Tokyo" },
             { phase: "Lunch", eat: true, meal: "Lunch", name: "Tempura or unagi in Asakusa", note: "Both neighbourhood specialties.", maps: "Asakusa Tokyo" },
-            { phase: "Afternoon", time: "Afternoon", text: "Ueno Park museums, or Yanaka for old-Tokyo atmosphere, or Akihabara if that appeals", maps: "Ueno Park Tokyo" },
+            { phase: "Afternoon", time: "Afternoon", text: "Akihabara — the anime and electronics district: multi-floor anime and figure stores, manga, retro games and gachapon halls. For deeper otaku hunting, Nakano Broadway is a short ride away.", maps: "Akihabara Electric Town Tokyo" },
             { phase: "Dinner", eat: true, meal: "Dinner", name: "Omoide Yokocho or Golden Gai, Shinjuku", note: "Tiny bars and yakitori counters under the train tracks. The right kind of last night in Tokyo.", maps: "Omoide Yokocho Shinjuku Tokyo" },
             { phase: "Dinner", eat: true, meal: "Or", name: "Tsukada Shibuya again", note: "If the first visit landed well.", maps: "Tsukada Shibuya Tokyo" },
             { phase: "Night", time: "Evening", text: "Final night, go somewhere memorable" }
@@ -409,11 +410,9 @@ const TRIP = {
   /* Booking priorities from the itinerary — shown on the schedule overview */
   bookingPriorities: [
     { when: "Book now / fixed date", items: [
-      "Ghibli Museum — Sept tickets release Aug 10, 10 AM JST via Lawson Ticket, sell out in minutes",
       "DMZ tour for Sep 6"
     ]},
     { when: "Two to four weeks out", items: [
-      "teamLab timed entry for Sep 11",
       "Kobe Beef KOJYU or Mouriya for Aug 27 lunch",
       "Kyoto kaiseki dinners, Aug 30 and Sep 1",
       "Ginza sushi omakase for Sep 11",
