@@ -23,7 +23,7 @@ const TRIP = {
       emoji: "🗼",
       country: "Japan",
       flag: "🇯🇵",
-      accent: "#2b4a8b",
+      accent: "#3c5670",
       dateRange: "Aug 22 – 25",
       hotels: [{ status: "confirmed" }],
       days: [
@@ -73,7 +73,7 @@ const TRIP = {
       emoji: "🏯",
       country: "Japan",
       flag: "🇯🇵",
-      accent: "#d1495b",
+      accent: "#a85c48",
       dateRange: "Aug 25 – 28",
       hotels: [{ status: "confirmed" }],
       days: [
@@ -123,7 +123,7 @@ const TRIP = {
       emoji: "⛩️",
       country: "Japan",
       flag: "🇯🇵",
-      accent: "#3d8168",
+      accent: "#4c7a62",
       dateRange: "Aug 28 – 30",
       hotels: [{ status: "confirmed" }, { status: "confirmed" }],
       days: [
@@ -162,7 +162,7 @@ const TRIP = {
       emoji: "🍵",
       country: "Japan",
       flag: "🇯🇵",
-      accent: "#b0413e",
+      accent: "#9c4f42",
       dateRange: "Aug 30 – Sep 2",
       hotels: [{ status: "confirmed" }],
       days: [
@@ -213,7 +213,7 @@ const TRIP = {
       emoji: "🍶",
       country: "Japan",
       flag: "🇯🇵",
-      accent: "#c08a2d",
+      accent: "#a8843d",
       dateRange: "Sep 2 – 4",
       hotels: [{ status: "confirmed" }],
       days: [
@@ -250,7 +250,7 @@ const TRIP = {
       emoji: "🏙️",
       country: "Korea",
       flag: "🇰🇷",
-      accent: "#3f5c9e",
+      accent: "#4a6480",
       dateRange: "Sep 4 – 7",
       hotels: [{ status: "confirmed" }],
       days: [
@@ -307,7 +307,7 @@ const TRIP = {
       emoji: "🌆",
       country: "Hong Kong",
       flag: "🇭🇰",
-      accent: "#c0392b",
+      accent: "#386f5f",
       dateRange: "Sep 7 – 10",
       hotels: [{ status: "confirmed" }],
       days: [
@@ -357,7 +357,7 @@ const TRIP = {
       emoji: "🍜",
       country: "Japan",
       flag: "🇯🇵",
-      accent: "#2b4a8b",
+      accent: "#3c5670",
       dateRange: "Sep 10 – 13",
       hotels: [{ status: "confirmed" }],
       days: [
