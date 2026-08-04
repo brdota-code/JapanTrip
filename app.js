@@ -21,13 +21,40 @@ function nightsLabel(city) {
   return n === 1 ? "1 day" : `${n} days`;
 }
 
+/* --- minimalist line-art city icons (stroke = currentColor) -------- */
+const svg = (inner) =>
+  `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" ` +
+  `stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
+
+const CITY_ICONS = {
+  // Tokyo — Tokyo Tower (lattice)
+  "tokyo-1": svg('<path d="M9 27 L14.5 7 M23 27 L17.5 7 M16 7 L16 3.5 M14.5 7 L17.5 7 M12.4 15 L19.6 15 M11 20.5 L21 20.5 M9 27 L23 27"/>'),
+  // Osaka — castle keep (two tiers, upturned eaves)
+  "osaka": svg('<path d="M11 27 L21 27 L21 20 L11 20 Z M8 20 Q16 15 24 20 M8 20 L6.8 18.8 M24 20 L25.2 18.8 M13 20 L13 16 L19 16 L19 20 M11 16 Q16 12 21 16 M16 16 L16 13"/>'),
+  // Hiroshima & Miyajima — floating torii
+  "hiroshima-miyajima": svg('<path d="M11 25 L11 11 M21 25 L21 11 M9.5 14 L22.5 14 M7 11 Q16 8 25 11 M16 14 L16 11 M8 27 q4 -1.6 8 0 t8 0"/>'),
+  // Kyoto — five-story pagoda
+  "kyoto": svg('<path d="M16 26 L16 5.5 M8 22 Q16 18 24 22 M9.7 17 Q16 13.7 22.3 17 M11.3 12.2 Q16 9.2 20.7 12.2 M13 6 L19 6"/>'),
+  // Kanazawa — stone garden lantern (tōrō)
+  "kanazawa": svg('<path d="M13.5 27 L18.5 27 M16 27 L16 20 M13 20 L19 20 M14 20 L14 15 L18 15 L18 20 M12 15 Q16 11.2 20 15 M12 15 L10.9 14 M20 15 L21.1 14 M16 15 L16 12"/><circle cx="16" cy="17.4" r="1.15"/><circle cx="16" cy="11.4" r="0.85"/>'),
+  // Seoul — palace gate (Korean upturned roof)
+  "seoul": svg('<path d="M8 27 L24 27 M10 27 L10 17 L22 17 L22 27 M13 27 L13 21 Q16 18.5 19 21 L19 27 M7 17 Q16 11 25 17 M7 17 L5.6 15.4 M25 17 L26.4 15.4 M16 11 L16 8.8"/>'),
+  // Hong Kong — harbour skyline
+  "hong-kong": svg('<path d="M6 26 L26 26 M8 26 L8 16 L11 16 L11 26 M12.5 26 L12.5 11 L15 11 L15 26 M13.75 11 L13.75 8 M16.5 26 L16.5 19 L18.5 19 L18.5 26 M20 26 L20 14 L23 14 L23 26 M24.5 26 L24.5 20"/>'),
+  // Tokyo (finale) — same tower
+  "tokyo-2": null
+};
+CITY_ICONS["tokyo-2"] = CITY_ICONS["tokyo-1"];
+
+const cityIcon = (id) => CITY_ICONS[id] || svg('<circle cx="16" cy="16" r="9"/>');
+
 /* --- schedule overview -------------------------------------------- */
 function renderOverview() {
   const cards = TRIP.cities.map((c) => `
     <a class="city-card view" href="#/city/${c.id}" style="--accent:${c.accent}">
       <div class="stripe"></div>
       <div class="cc-body">
-        <div class="cc-emoji">${c.emoji}</div>
+        <div class="cc-emoji">${cityIcon(c.id)}</div>
         <div class="cc-main">
           <div class="cc-top">
             <h3 class="cc-name">${esc(c.name)}</h3>
@@ -229,7 +256,7 @@ function renderCity(id) {
     <div class="view" style="--accent:${c.accent}">
       <a class="back" href="#/">‹ All cities</a>
       <div class="detail-hero">
-        <div class="dh-emoji">${c.emoji}</div>
+        <div class="dh-emoji">${cityIcon(c.id)}</div>
         <h2>${esc(c.name)} ${c.flag}</h2>
         <p class="dh-tag">${esc(c.tagline)}</p>
         <span class="dh-dates">${esc(c.dateRange)}</span>
