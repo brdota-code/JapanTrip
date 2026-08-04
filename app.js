@@ -70,12 +70,6 @@ function renderOverview() {
       </div>
     </a>`).join("");
 
-  const booking = TRIP.bookingPriorities.map((g) => `
-    <div class="book-group">
-      <h4>${esc(g.when)}</h4>
-      <ul>${g.items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>
-    </div>`).join("");
-
   const priv = window.PRIVATE || null;
   const flightsPanel = (priv && priv.flights)
     ? `<div class="book flights-panel">
@@ -109,11 +103,6 @@ function renderOverview() {
       <div class="city-list">${cards}</div>
 
       ${flightsPanel}
-
-      <details class="book">
-        <summary>🗒️ Booking priorities <span class="arrow">›</span></summary>
-        <div class="book-body">${booking}</div>
-      </details>
 
       <p class="trip-foot">${TRIP.cities.length} stops · tap any city for the full day-by-day</p>
     </div>`;

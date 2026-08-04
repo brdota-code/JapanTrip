@@ -405,23 +405,5 @@ const TRIP = {
         }
       ]
     }
-  ],
-
-  /* Booking priorities from the itinerary — shown on the schedule overview */
-  bookingPriorities: [
-    { when: "Book now / fixed date", items: [
-      "DMZ tour for Sep 6"
-    ]},
-    { when: "Two to four weeks out", items: [
-      "Kobe Beef KOJYU or Mouriya for Aug 27 lunch",
-      "Kyoto kaiseki dinners, Aug 30 and Sep 1",
-      "Ginza sushi omakase for Sep 11",
-      "Tsukada Shibuya for Aug 22"
-    ]},
-    { when: "A few days out", items: [
-      "Shibuya Sky sunset slot",
-      "BBQ YUL and Damongjib in Seoul",
-      "Pontocho riverside deck in Kyoto"
-    ]}
   ]
 };
