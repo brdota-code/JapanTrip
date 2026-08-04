@@ -4,8 +4,8 @@
    ===================================================================== */
 
 :root {
-  --paper:      #e8ece5;   /* cool stone-green base */
-  --paper-2:    #f4f7f1;   /* clean near-white, green undertone */
+  --paper:      #eef1f0;   /* clean, cool off-white */
+  --paper-2:    #fafcfb;   /* near-white */
   --ink:        #252b25;   /* sumi ink */
   --ink-soft:   #5c655a;
   --indigo:     #405a4a;   /* deep pine — headings & links */
@@ -17,8 +17,8 @@
   --moss:       #7c8c6c;   /* soft moss accent */
   --moss-dk:    #556347;
   --stone:      #97a08f;
-  --line:       #d5ddcd;   /* soft green-gray divider */
-  --card:       #f5f8f2;   /* raised card */
+  --line:       #e3e7e5;   /* light cool divider */
+  --card:       #ffffff;   /* clean white card */
   --shadow:     0 6px 20px rgba(38, 44, 38, .06);
   --shadow-lg:  0 14px 40px rgba(38, 44, 38, .11);
   --r:          18px;
@@ -35,10 +35,9 @@ body {
   font-family: var(--sans);
   color: var(--ink);
   background-color: var(--paper);
-  /* clean, minimal: soft morning mist over a garden, no busy texture */
+  /* clean and minimal — a whisper of white at the top, no colour wash */
   background-image:
-    radial-gradient(circle at 50% -12%, rgba(124, 140, 108, .16), transparent 55%),
-    radial-gradient(circle at 88% 108%, rgba(64, 88, 74, .07), transparent 45%);
+    radial-gradient(circle at 50% -8%, rgba(255, 255, 255, .7), transparent 55%);
   background-attachment: fixed;
   line-height: 1.55;
   min-height: 100vh;
@@ -53,8 +52,8 @@ a { color: inherit; }
 /* ------------------------------------------------ top bar */
 .appbar {
   position: sticky; top: 0; z-index: 50;
-  background: rgba(232, 236, 229, .82);
-  backdrop-filter: saturate(120%) blur(12px);
+  background: rgba(243, 246, 245, .82);
+  backdrop-filter: saturate(110%) blur(12px);
   border-bottom: 1px solid var(--line);
 }
 .appbar-inner {
