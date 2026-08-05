@@ -173,8 +173,9 @@ const TRIP = {
             { phase: "Morning", time: "Morning", text: "Ferry back, then 10:00 AM Shinkansen from Hiroshima to Kyoto (~2h)" },
             { phase: "Lunch", eat: true, meal: "Lunch", name: "On the train, or near Kyoto Station", note: "On arrival." },
             { phase: "Afternoon", time: "Afternoon", text: "Check in at the hotel, then Kiyomizu-dera and the Sannenzaka & Ninenzaka lanes", maps: "Kiyomizu-dera Kyoto" },
-            { phase: "Dinner", eat: true, meal: "Dinner", name: "Gion Karyo", note: "Your first proper kaiseki. Ten courses, chefs working in front of you, warm service. Book well ahead.", maps: "Gion Karyo Kyoto" },
-            { phase: "Dinner", eat: true, meal: "Alternatives", name: "Gion Matayoshi / Gion Loka", note: "Matayoshi is two Michelin stars, unpretentious.", maps: "Gion Matayoshi Kyoto" },
+            { phase: "Dinner", eat: true, meal: "Dinner", name: "Kuishinbo Yamanaka", note: "Your confirmed Kyoto dinner reservation.", maps: "Kuishinbo no Yamanaka Kyoto", reserved: true, time: "7:00 PM" },
+            { phase: "Dinner", eat: true, meal: "Alternative", name: "Gion Karyo", note: "A proper kaiseki — ten courses, chefs working in front of you, warm service. Book ahead if plans change.", maps: "Gion Karyo Kyoto" },
+            { phase: "Dinner", eat: true, meal: "Alternative", name: "Gion Matayoshi / Gion Loka", note: "Matayoshi is two Michelin stars, unpretentious.", maps: "Gion Matayoshi Kyoto" },
             { phase: "Night", time: "Evening", text: "Gion at dusk, Hanamikoji street and the Shirakawa canal", maps: "Hanamikoji Street Gion Kyoto" }
           ]
         },
