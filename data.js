@@ -47,7 +47,6 @@ const TRIP = {
             { phase: "Morning", time: "Late morning", text: "Meiji Shrine, then the Harajuku & Omotesando walk", maps: "Meiji Shrine Tokyo" },
             { phase: "Afternoon", time: "Afternoon", text: "Shibuya Crossing, then Shibuya Sky for the sunset slot (book ahead)", maps: "Shibuya Sky Tokyo" },
             { phase: "Dinner", eat: true, meal: "Dinner", name: "Sushi Suzuki", note: "Your sushi omakase reservation.", maps: "Sushi Suzuki Tokyo", reserved: true, time: "6:00 PM" },
-            { phase: "Dinner", eat: true, meal: "Alternative", name: "Tsukada Shibuya", note: "High-end yakitori tasting menu, if plans change.", maps: "Tsukada Shibuya Tokyo" },
             { phase: "Night", time: "Evening", text: "Shibuya backstreets" }
           ]
         },
@@ -81,9 +80,9 @@ const TRIP = {
           date: "Mon · Aug 25",
           subtitle: "Travel and Dotonbori",
           plan: [
-            { phase: "Morning", time: "Morning", text: "Slow start, pack up" },
-            { phase: "Lunch", eat: true, meal: "Lunch", name: "Ekiben on the Shinkansen", note: "A proper Japanese travel ritual." },
-            { phase: "Afternoon", time: "Afternoon", text: "Shinkansen to Shin-Osaka (~2.5h), then check in at the hotel in Umeda" },
+            { phase: "Morning", time: "Morning", text: "A last easy morning in Tokyo — pack, check out and store the bags, a final stroll or coffee" },
+            { phase: "Lunch", eat: true, meal: "Lunch", name: "Lunch in Tokyo", note: "Something near the hotel or Tokyo Station before the train." },
+            { phase: "Afternoon", time: "5:21 PM", text: "Shinkansen to Shin-Osaka (Nozomi 273), arriving 7:48 PM — grab an ekiben for the ride, then check in at the hotel in Umeda", maps: "Shin-Osaka Station" },
             { phase: "Dinner", eat: true, meal: "Dinner", name: "Kushikatsu Shirotaya, Dotonbori", note: "3F. Better food and a calmer room than the famous chains. Note the one-dip rule on the shared sauce.", maps: "Kushikatsu Shirotaya Dotonbori Osaka" },
             { phase: "Dinner", eat: true, meal: "Alternative", name: "Shinsekai Kushikatsu Ittoku", note: "App-based ordering with an English menu.", maps: "Kushikatsu Ittoku Shinsekai Osaka" },
             { phase: "Night", time: "Evening", text: "Dotonbori for the neon, the Glico sign, Ebisubashi bridge, and the canal", maps: "Dotonbori Osaka" }
@@ -133,8 +132,9 @@ const TRIP = {
           plan: [
             { phase: "Morning", time: "Morning", text: "Check out, last Osaka coffee" },
             { phase: "Lunch", eat: true, meal: "Lunch", name: "On the train, or Hiroshima Station", note: "A quick bowl on arrival." },
-            { phase: "Afternoon", time: "Afternoon", text: "Shinkansen to Hiroshima (~1.5h), check in at the hotel (adjacent to the station)" },
+            { phase: "Afternoon", time: "2:02 PM", text: "The Shinkansen to Hiroshima (Nozomi 29), arriving 3:27 PM; check in at the hotel (adjacent to the station)" },
             { phase: "Afternoon", time: "Late afternoon", text: "Peace Memorial Park, the A-Bomb Dome, and the Peace Memorial Museum. Allow at least two hours and go in with the right headspace.", maps: "Hiroshima Peace Memorial Park" },
+            { phase: "Afternoon", time: "Late afternoon", text: "A walk along the riverside promenade beside the A-Bomb Dome, where the Motoyasu and Ota rivers meet", maps: "Motoyasu River A-Bomb Dome Hiroshima" },
             { phase: "Dinner", eat: true, meal: "Dinner", name: "Nagataya, by Peace Memorial Park", note: "The definitive Hiroshima-style okonomiyaki — layered rather than mixed, with noodles. Also order the oysters and a lemon sour. Go at 5 PM to beat the queue. Closed Tuesdays, so tonight is fine.", maps: "Nagataya Okonomiyaki Hiroshima" },
             { phase: "Dinner", eat: true, meal: "Alternative", name: "Okonomimura", note: "A building with floors of competing okonomiyaki counters. Note Momiji-Tei is closed Thursdays.", maps: "Okonomimura Hiroshima" },
             { phase: "Night", time: "Evening", text: "Hondori shopping arcade", maps: "Hondori Shopping Arcade Hiroshima" }
@@ -170,12 +170,11 @@ const TRIP = {
           date: "Sat · Aug 30",
           subtitle: "Travel and eastern Kyoto",
           plan: [
-            { phase: "Morning", time: "Morning", text: "Ferry back, then 10:00 AM Shinkansen from Hiroshima to Kyoto (~2h)" },
+            { phase: "Morning", time: "Morning", text: "Ferry back to the mainland, then the 11:03 Shinkansen from Hiroshima to Kyoto (arrives 12:43)" },
             { phase: "Lunch", eat: true, meal: "Lunch", name: "On the train, or near Kyoto Station", note: "On arrival." },
-            { phase: "Afternoon", time: "Afternoon", text: "Check in at the hotel, then Kiyomizu-dera and the Sannenzaka & Ninenzaka lanes", maps: "Kiyomizu-dera Kyoto" },
+            { phase: "Afternoon", time: "Afternoon", text: "Check in at the hotel, then Nanzen-ji and the Philosopher's Path through northern Higashiyama", maps: "Philosopher's Path Kyoto" },
+            { phase: "Afternoon", time: "Late afternoon", text: "Kiyomizu-dera and the Sannenzaka & Ninenzaka lanes", maps: "Kiyomizu-dera Kyoto" },
             { phase: "Dinner", eat: true, meal: "Dinner", name: "Kuishinbo Yamanaka", note: "Your confirmed Kyoto dinner reservation.", maps: "Kuishinbo no Yamanaka Kyoto", reserved: true, time: "7:00 PM" },
-            { phase: "Dinner", eat: true, meal: "Alternative", name: "Gion Karyo", note: "A proper kaiseki — ten courses, chefs working in front of you, warm service. Book ahead if plans change.", maps: "Gion Karyo Kyoto" },
-            { phase: "Dinner", eat: true, meal: "Alternative", name: "Gion Matayoshi / Gion Loka", note: "Matayoshi is two Michelin stars, unpretentious.", maps: "Gion Matayoshi Kyoto" },
             { phase: "Night", time: "Evening", text: "Gion at dusk, Hanamikoji street and the Shirakawa canal", maps: "Hanamikoji Street Gion Kyoto" }
           ]
         },
@@ -220,13 +219,13 @@ const TRIP = {
       days: [
         {
           date: "Tue · Sep 2",
-          subtitle: "Travel to Kanazawa",
+          subtitle: "Kyoto → Kanazawa & Shirakawa-go",
           plan: [
-            { phase: "Morning", time: "Morning", text: "Free Kyoto time. Nanzen-ji and the Philosopher's Path, or last-minute shopping along the Teramachi arcade", maps: "Nanzen-ji Kyoto" },
-            { phase: "Lunch", eat: true, meal: "Lunch", name: "Gion Loka set lunch, Kyoto", note: "Before departure — notably good value versus dinner.", maps: "Gion Loka Kyoto" },
-            { phase: "Afternoon", time: "4:00 PM", text: "Train to Kanazawa (~2h15m)" },
-            { phase: "Dinner", eat: true, meal: "Dinner", name: "Kaiseki at the ryokan", note: "Relais & Châteaux, and its kaiseki is a highlight of the whole trip — included in your stay." },
-            { phase: "Night", time: "Evening", text: "Transfer out to Yamashiro Onsen and check in at the ryokan" }
+            { phase: "Morning", time: "Early", text: "Breakfast and check out of the hotel" },
+            { phase: "Morning", time: "10:09 AM", text: "Limited express to Kanazawa — Thunderbird 13 to Tsuruga, then the Tsurugi 14 Shinkansen, arriving 12:02 PM" },
+            { phase: "Afternoon", time: "12:02 PM", text: "Pick up the rental car at Kanazawa Station and drive straight to Shirakawa-go — the UNESCO gassho-zukuri thatched village (~1h15m each way). Lunch in the village: Hida beef and soba.", maps: "Shirakawa-go Gifu" },
+            { phase: "Dinner", eat: true, meal: "Dinner", name: "Kaiseki at the ryokan", note: "Relais & Châteaux — its kaiseki is a highlight of the whole trip, included in your stay." },
+            { phase: "Night", time: "Evening", text: "Drive on to Yamashiro Onsen and check in at the ryokan" }
           ]
         },
         {
@@ -259,11 +258,11 @@ const TRIP = {
           date: "Thu · Sep 4",
           subtitle: "Fly to Seoul",
           plan: [
-            { phase: "Morning", time: "10:15 AM", text: "Korean Air from Komatsu. Leave the ryokan early, allow buffer for the transfer.", maps: "Komatsu Airport" },
+            { phase: "Morning", time: "Early", text: "Drive to Komatsu Airport and drop the rental car (by 8:00 AM)", maps: "Komatsu Airport" },
+            { phase: "Morning", time: "10:15 AM", text: "Korean Air (KE2190) from Komatsu to Seoul", maps: "Komatsu Airport" },
             { phase: "Lunch", eat: true, meal: "Lunch", name: "In transit" },
             { phase: "Afternoon", time: "Afternoon", text: "Land, transfer into the city, check in at the hotel" },
-            { phase: "Dinner", eat: true, meal: "Dinner", name: "BBQ YUL, near Gangnam Station", note: "Pork neck and pork belly, staff grill it for you, and the perilla oil noodles are the sleeper hit. Reserve, it fills up. Closed Sundays.", maps: "BBQ YUL Gangnam Seoul" },
-            { phase: "Dinner", eat: true, meal: "Closer option", name: "Tosokchon Samgyetang", note: "Near the palace — ginseng chicken soup, a Seoul institution and walkable from the hotel.", maps: "Tosokchon Samgyetang Seoul" },
+            { phase: "Dinner", eat: true, meal: "Dinner", name: "Born and Bred, Seoul", note: "Your confirmed reservation — the Signature Tasting Menu (premium hanwoo beef), B1F.", maps: "Born and Bred Seoul", reserved: true, time: "7:00 PM" },
             { phase: "Night", time: "Evening", text: "Gyeongbokgung Palace is right outside your hotel. Walk the grounds, then Insadong for tea houses and craft shops.", maps: "Gyeongbokgung Palace Seoul" }
           ]
         },

@@ -146,6 +146,7 @@ a { color: inherit; }
 .flight-row .fr-route { font-weight: 700; font-size: .92rem; }
 .flight-row .fr-times { font-size: .8rem; color: var(--ink); font-weight: 600; margin-top: 2px; }
 .flight-row .fr-sub { font-size: .82rem; color: var(--ink-soft); margin-top: 2px; }
+.flights-panel .fp-note { margin-top: 10px; font-size: .74rem; color: var(--ink-soft); border-top: 1px dashed var(--line); padding-top: 8px; }
 .flights-locked {
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
   width: 100%; text-align: left; cursor: pointer; font: inherit;

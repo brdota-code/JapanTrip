@@ -90,6 +90,35 @@ function renderOverview() {
          <span>✈️ Flights</span><span class="fp-lock">🔒 Unlock to view</span>
        </button>`;
 
+  const trainsPanel = (priv && (priv.trains || priv.car))
+    ? `<div class="book flights-panel">
+         <div class="fp-head">🚆 Trains & car</div>
+         <div class="fp-body">
+           ${(priv.trains || []).map((t) => `
+             <div class="flight-row">
+               <div class="fr-date">${esc(t.date)}</div>
+               <div class="fr-main">
+                 <div class="fr-route">${esc(t.route)}</div>
+                 ${t.times ? `<div class="fr-times">🕑 ${esc(t.times)}</div>` : ""}
+                 <div class="fr-sub">${esc(t.detail || "")}${t.ref ? ` · <span class="conf">${esc(t.ref)}</span>` : ""}</div>
+               </div>
+             </div>`).join("")}
+           ${priv.car ? `
+             <div class="flight-row">
+               <div class="fr-date">🚗</div>
+               <div class="fr-main">
+                 <div class="fr-route">${esc(priv.car.provider || "Rental car")}</div>
+                 <div class="fr-times">🕑 Pick up ${esc(priv.car.pickup || "")} · Drop ${esc(priv.car.dropoff || "")}</div>
+                 <div class="fr-sub">${esc(priv.car.vehicle || "")}${priv.car.ref ? ` · <span class="conf">${esc(priv.car.ref)}</span>` : ""}</div>
+               </div>
+             </div>` : ""}
+           ${priv.trainsNote ? `<div class="fp-note">${esc(priv.trainsNote)}</div>` : ""}
+         </div>
+       </div>`
+    : `<button class="book flights-locked" type="button" onclick="document.querySelector('.lockbtn')?.click()">
+         <span>🚆 Trains &amp; car</span><span class="fp-lock">🔒 Unlock to view</span>
+       </button>`;
+
   app.innerHTML = `
     <div class="view">
       <div class="hero">
@@ -103,6 +132,7 @@ function renderOverview() {
       <div class="city-list">${cards}</div>
 
       ${flightsPanel}
+      ${trainsPanel}
 
       <p class="trip-foot">${TRIP.cities.length} stops · tap any city for the full day-by-day</p>
     </div>`;
