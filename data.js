@@ -95,6 +95,7 @@ const TRIP = {
             { phase: "Morning", time: "Morning", text: "Osaka Castle and the surrounding park", maps: "Osaka Castle" },
             { phase: "Lunch", eat: true, meal: "Lunch", name: "Kuromon Ichiba Market", note: "Graze it directly — grilled scallops, uni, wagyu skewers, fresh fruit.", maps: "Kuromon Ichiba Market Osaka" },
             { phase: "Afternoon", time: "Afternoon", text: "Shinsekai and Tsutenkaku Tower, then Den Den Town (Nipponbashi) — Osaka's anime and electronics quarter — and Doguyasuji, the covered kitchenware street", maps: "Nipponbashi Den Den Town Osaka" },
+            { phase: "Afternoon", time: "Late afternoon", text: "Sumiyoshi Taisha — one of Japan's oldest shrines, famous for its steep arched Sorihashi bridge (a short Hankai tram ride south)", maps: "Sumiyoshi Taisha Osaka" },
             { phase: "Dinner", eat: true, meal: "Dinner", name: "Umeda, near the hotel", note: "Your night for wagyu teppanyaki or a proper izakaya. Ask the hotel concierge to book the day before." },
             { phase: "Night", time: "Evening", text: "Umeda Sky Building Floating Garden Observatory at dusk", maps: "Umeda Sky Building Osaka" }
           ]
@@ -235,6 +236,7 @@ const TRIP = {
             { phase: "Morning", time: "Morning", text: "Onsen and a slow ryokan breakfast, then into the city" },
             { phase: "Morning", time: "Late morning", text: "Kenroku-en, one of Japan's three great gardens, plus adjacent Kanazawa Castle", maps: "Kenroku-en Garden Kanazawa" },
             { phase: "Lunch", eat: true, meal: "Lunch", name: "Omicho Market", note: "Ushioya for an outstanding kaisendon, or Kaisendon Yutaka Suisan for the signature bowl — fifteen kinds of seafood, crab, uni and gold leaf. Kanazawa is famous for gold leaf on food, worth doing once.", maps: "Omicho Market Kanazawa" },
+            { phase: "Afternoon", time: "Afternoon", text: "Myoryu-ji, the \"Ninja Temple\" in Teramachi — a maze of hidden staircases, trap doors and secret passages (45-min guided tour; reserve in advance by phone)", maps: "Myoryu-ji Ninja Temple Kanazawa" },
             { phase: "Afternoon", time: "Afternoon", text: "Higashi Chaya geisha district, gold leaf workshops, and the 21st Century Museum with the Leandro Erlich swimming pool", maps: "21st Century Museum of Contemporary Art Kanazawa" },
             { phase: "Dinner", eat: true, meal: "Dinner", name: "Kaiseki at the ryokan", note: "At the ryokan again, and gladly." },
             { phase: "Night", time: "Evening", text: "Back to the ryokan" }
