@@ -173,36 +173,30 @@ function renderCity(id) {
       </div>`;
   }).join("");
 
-  // fixed chronological order of the day's phases
-  const PHASES = [
-    { key: "Morning",   label: "Morning",    icon: "🌅" },
-    { key: "Lunch",     label: "Lunch",      icon: "🍜" },
-    { key: "Afternoon", label: "Afternoon",  icon: "🌤️" },
-    { key: "Dinner",    label: "Dinner",     icon: "🍽️" },
-    { key: "Night",     label: "Night plan", icon: "🌙" }
-  ];
-
-  function renderActivity(t) {
+  // tile renderers — attractions vs food, connected by travel-time legs
+  function renderDoTile(t) {
     return `
-      <div class="tl-item">
-        <div class="tl-time">${esc(t.time || "")}</div>
-        <div class="tl-dot-wrap"><div class="tl-dot"></div><div class="tl-line"></div></div>
-        <div class="tl-text">${esc(t.text || "")}${t.booked ? ` <span class="badge ok resv">✓ Booked</span>` : ""}${t.tentative ? ` <span class="badge pending resv">Placeholder</span>` : ""}${t.maps ? " " + mapsLink(t.maps, "Map") : ""}</div>
+      <div class="tile tile-do">
+        ${t.time ? `<div class="tile-time">${esc(t.time)}</div>` : ""}
+        <div class="tile-text">${esc(t.text || "")}${t.booked ? ` <span class="badge ok resv">✓ Booked</span>` : ""}${t.tentative ? ` <span class="badge pending resv">Placeholder</span>` : ""}</div>
+        ${t.maps ? `<a class="tile-map" href="${mapsUrl(t.maps)}" target="_blank" rel="noopener">📍 Google Maps</a>` : ""}
       </div>`;
   }
 
-  function renderMeal(m, phaseKey) {
-    // hide the small meal label when it just repeats the phase header
-    const showLabel = m.meal && m.meal.toLowerCase() !== phaseKey.toLowerCase();
+  function renderFoodTile(m) {
     return `
-      <div class="dish">
-        ${showLabel ? `<div class="d-meal">${esc(m.meal)}</div>` : `<div class="d-meal d-meal-mark">🍴</div>`}
-        <div class="d-info">
-          <div class="d-name">${esc(m.name)}${m.reserved ? ` <span class="badge ok resv">✓ Reserved${m.time ? " · " + esc(m.time) : ""}</span>` : ""}</div>
-          ${m.note ? `<div class="d-note">${esc(m.note)}</div>` : ""}
-          ${m.maps ? `<a class="d-map" href="${mapsUrl(m.maps)}" target="_blank" rel="noopener">📍 Open in Google Maps</a>` : ""}
-        </div>
+      <div class="tile tile-eat">
+        <div class="tile-meal">🍴 ${esc(m.meal)}</div>
+        <div class="tile-name">${esc(m.name)}${m.reserved ? ` <span class="badge ok resv">✓ Reserved${m.time ? " · " + esc(m.time) : ""}</span>` : ""}</div>
+        ${m.note ? `<div class="tile-note">${esc(m.note)}</div>` : ""}
+        ${m.maps ? `<a class="tile-map" href="${mapsUrl(m.maps)}" target="_blank" rel="noopener">📍 Google Maps</a>` : ""}
       </div>`;
+  }
+
+  function renderLeg(toNext) {
+    if (!toNext) return `<div class="leg leg-plain"></div>`;
+    if (toNext === "or") return `<div class="leg leg-or"><span>or</span></div>`;
+    return `<div class="leg"><span class="leg-pill">${esc(toNext)}</span></div>`;
   }
 
   function renderPass(pass) {
@@ -245,15 +239,10 @@ function renderCity(id) {
   }
 
   const days = c.days.map((d) => {
-    const phasesHtml = PHASES.map((ph) => {
-      const items = d.plan.filter((it) => it.phase === ph.key);
-      if (!items.length) return "";
-      const body = items.map((it) => (it.eat ? renderMeal(it, ph.key) : renderActivity(it))).join("");
-      return `
-        <div class="phase phase-${ph.key.toLowerCase()}">
-          <div class="phase-head"><span class="phase-ico">${ph.icon}</span>${ph.label}</div>
-          <div class="phase-body">${body}</div>
-        </div>`;
+    const tilesHtml = d.plan.map((it, i) => {
+      const tile = it.eat ? renderFoodTile(it) : renderDoTile(it);
+      const leg = (i < d.plan.length - 1) ? renderLeg(it.toNext) : "";
+      return tile + leg;
     }).join("");
 
     const pass = d.pass ? renderPass(d.pass) : "";
@@ -266,7 +255,7 @@ function renderCity(id) {
         </div>
         <div class="day-body">
           ${pass}
-          ${phasesHtml}
+          <div class="route">${tilesHtml}</div>
         </div>
       </div>`;
   }).join("");

@@ -379,6 +379,50 @@ button.pass-card { width: 100%; text-align: left; font: inherit; cursor: pointer
 .d-meal-mark { color: var(--gold); font-size: 1.05rem; opacity: .8; }
 .phase-body > .dish:first-child { border-top: none; padding-top: 4px; }
 
+/* ---- route of connected tiles (attractions vs food) + travel legs ---- */
+.route { display: flex; flex-direction: column; padding-top: 6px; }
+.tile {
+  border-radius: 14px; padding: 12px 14px;
+  border: 1px solid var(--line); background: var(--card);
+}
+.tile-do {
+  border-left: 4px solid var(--indigo);
+  background: color-mix(in srgb, var(--indigo) 5%, var(--card));
+}
+.tile-eat {
+  border-left: 4px solid var(--gold);
+  background: color-mix(in srgb, var(--gold) 11%, var(--card));
+}
+.tile-time {
+  font-size: .7rem; font-weight: 800; letter-spacing: .4px; text-transform: uppercase;
+  color: var(--indigo); margin-bottom: 3px;
+}
+.tile-text { font-size: .93rem; color: var(--ink); line-height: 1.45; }
+.tile-meal {
+  font-size: .68rem; font-weight: 800; letter-spacing: .5px; text-transform: uppercase;
+  color: color-mix(in srgb, var(--gold) 80%, #000); margin-bottom: 3px;
+}
+.tile-name { font-weight: 700; font-size: .95rem; color: var(--ink); }
+.tile-note { font-size: .84rem; color: var(--ink-soft); margin-top: 3px; line-height: 1.45; }
+.tile-map {
+  display: inline-flex; align-items: center; gap: 4px; margin-top: 7px;
+  font-size: .76rem; font-weight: 700; text-decoration: none; color: var(--indigo);
+}
+.tile-map:hover { color: var(--vermilion-dk); }
+
+.leg { position: relative; display: flex; justify-content: center; padding: 7px 0; }
+.leg::before {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 50%;
+  border-left: 2px dashed var(--line); transform: translateX(-50%);
+}
+.leg-pill, .leg-or span {
+  position: relative; z-index: 1; white-space: nowrap;
+  font-size: .72rem; font-weight: 700; color: var(--ink-soft);
+  background: var(--paper); border: 1px solid var(--line);
+  border-radius: 999px; padding: 3px 11px;
+}
+.leg-or span { font-style: italic; font-size: .68rem; padding: 2px 12px; }
+
 /* timeline */
 .timeline { position: relative; margin: 10px 0 4px; padding-left: 6px; }
 .tl-item { display: flex; gap: 14px; padding: 9px 0; }
